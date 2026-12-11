@@ -186,6 +186,7 @@ html[data-theme="light"] .home::before{background:radial-gradient(closest-side,r
  .layer:not([hidden]),.logobar img,.home::before,.navcta,.menupanel:not([hidden]) a,.cin{animation:none!important}
  .item:hover,.hstats div:hover,.perks div:hover,.qopt:hover{transform:none}
 }
+.fine{font-size:13px;line-height:1.4;color:var(--mu);margin:-4px 0 12px}
 </style>
 </head>
 <body>
@@ -779,6 +780,7 @@ button.pill{border:0;cursor:pointer;font-family:inherit}
     <div>
       <form class="cform" id="vform" novalidate>
         <h3>Dados do seu carro</h3>
+        <p class="fine">Os dados que você digitar aqui são enviados à equipe da Bevilaqua para contato, mesmo que você não finalize o envio.</p>
         <div class="f"><label for="v-obj">O que você quer fazer?</label>
           <select id="v-obj" required><option value="Vender">Vender</option><option value="Consignar">Consignar</option><option value="Trocar">Trocar por outro</option></select></div>
         <div class="f"><label for="v-carro">Marca e modelo</label><input id="v-carro" type="text" placeholder="Ex.: Chevrolet Onix 1.0 LT" required></div>
@@ -893,6 +895,7 @@ dialog.cflow::backdrop{background:var(--bg)}
       <h3 id="cq"></h3>
       <div class="qopts" id="copts"></div>
       <form class="qform" id="cform2" hidden novalidate>
+        <p class="fine">Os dados digitados aqui são enviados à equipe da Bevilaqua para contato, mesmo que você não finalize.</p>
         <div><label for="c2-nome">Seu nome</label><input id="c2-nome" type="text" autocomplete="name" required></div>
         <div><label for="c2-whats">WhatsApp com DDD</label><input id="c2-whats" type="tel" inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000" required></div>
         <input id="c2-site" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
@@ -975,12 +978,32 @@ async function sbInsert(table, row) {
     headers: { "Content-Type": "application/json", apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY, Prefer: "return=minimal" },
     body: JSON.stringify(row)
   });
-  const mail = { _subject: (LEAD_TITLES[table] || "Novo lead do site") + " | " + (row.nome || ""), _template: "table", _captcha: "false" };
+  await Promise.all([db, mailLead(table, row, false)]);
+}
+function mailLead(table, row, partial) {
+  const base = LEAD_TITLES[table] || "Novo lead do site";
+  const mail = { _subject: (partial ? "INCOMPLETO (não finalizou) | " + base.replace("Novo lead: ", "") : base) + " | " + (row.nome || "sem nome"), _template: "table", _captcha: "false" };
+  if (partial) mail["Status"] = "Preencheu parte do formulário e não finalizou";
   Object.keys(row).forEach(k => { if (row[k]) mail[LEAD_LABELS[k] || k] = row[k]; });
-  const em = post("https://formsubmit.co/ajax/" + LEAD_EMAIL, {
-    method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(mail)
+  return post("https://formsubmit.co/ajax/" + LEAD_EMAIL, {
+    method: "POST", keepalive: true, headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(mail)
   });
-  await Promise.all([db, em]);
+}
+/* Captura parcial: avisa a loja mesmo que a pessoa saia sem finalizar (no máximo 3 avisos por visita) */
+function partialLead(table, getRow, ignore) {
+  let timer = null, last = "", sent = 0, finished = false;
+  function flush() {
+    clearTimeout(timer);
+    if (finished || sent >= 3) return;
+    const row = getRow(); const clean = {};
+    Object.keys(row).forEach(k => { if (row[k]) clean[k] = row[k]; });
+    if (!Object.keys(clean).some(k => !ignore.includes(k))) return;
+    const sig = JSON.stringify(clean); if (sig === last) return;
+    last = sig; sent++; mailLead(table, clean, true);
+  }
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") flush(); });
+  addEventListener("pagehide", flush);
+  return { touch() { if (!finished) { clearTimeout(timer); timer = setTimeout(flush, 10000); } }, flush, done() { finished = true; clearTimeout(timer); }, reset() { finished = false; last = ""; sent = 0; clearTimeout(timer); } };
 }
 
 
@@ -1124,9 +1147,12 @@ const DEPOIMENTOS = [
 (function () {
   const f = document.getElementById("vform"), ok = document.getElementById("vok");
   const v = id => document.getElementById(id).value.trim();
+  const part = partialLead("avaliacoes_bevilaqua", () => document.getElementById("v-site").value ? {} : ({ nome: v("v-nome"), whatsapp: v("v-whats"), objetivo: v("v-obj"), carro: v("v-carro"), ano: v("v-ano"), km: v("v-km"), obs: v("v-obs"), origem: "Site, aba Venda seu carro (parcial)" }), ["objetivo", "origem"]);
+  f.addEventListener("input", part.touch); f.addEventListener("change", part.touch);
   f.addEventListener("submit", async e => {
     e.preventDefault();
     if (!f.reportValidity()) return;
+    part.done();
     const b = document.getElementById("vsend"); b.disabled = true; b.textContent = "Enviando...";
     if (!v("v-site")) await sbInsert("avaliacoes_bevilaqua", { nome: v("v-nome"), whatsapp: v("v-whats"), objetivo: v("v-obj"), carro: v("v-carro"), ano: v("v-ano") || null, km: v("v-km") || null, obs: v("v-obs") || null, origem: "Site, aba Venda seu carro" });
     track("Lead", { origem: "venda_seu_carro" });
@@ -1166,6 +1192,8 @@ document.getElementById("an-cancel").addEventListener("click", () => { clearInte
   const $ = id => document.getElementById(id);
   const dlg = $("cflow"), step = $("cstep"), done = $("cdone"), opts = $("copts"), form = $("cform2");
   let ans = {}, i = 0;
+  const part = partialLead("consorcio_bevilaqua", () => $("c2-site").value ? {} : ({ nome: $("c2-nome").value.trim(), whatsapp: $("c2-whats").value.trim(), tipo: ans.tipo, credito: ans.credito, parcela: ans.parcela, prazo: ans.prazo, origem: "Site, formulário de consórcio (parcial)" }), ["origem"]);
+  form.addEventListener("input", () => part.touch());
   const anim = el => { el.classList.remove("cin"); void el.offsetWidth; el.classList.add("cin"); };
   function render() {
     done.hidden = true; step.hidden = false;
@@ -1177,25 +1205,27 @@ document.getElementById("an-cancel").addEventListener("click", () => { clearInte
       Q[i].o.forEach(o => {
         const b = document.createElement("button"); b.type = "button"; b.className = "qopt"; b.textContent = o;
         if (ans[Q[i].f] === o) b.classList.add("on");
-        b.addEventListener("click", () => { ans[Q[i].f] = o; i++; render(); });
+        b.addEventListener("click", () => { ans[Q[i].f] = o; i++; render(); part.touch(); });
         opts.append(b);
       });
     } else { opts.hidden = true; form.hidden = false; $("cq").textContent = "Para finalizar, como podemos te chamar?"; }
     anim(step.querySelector("h3")); anim(i < Q.length ? opts : form);
   }
   function openFlow() {
-    ans = {}; i = 0; form.reset(); render();
+    ans = {}; i = 0; form.reset(); part.reset(); render();
     openDlg(dlg);
     track("consorcio_inicio");
   }
   document.querySelectorAll("[data-flow]").forEach(b => b.addEventListener("click", openFlow));
   $("cback").addEventListener("click", () => { if (i > 0) { i--; render(); } else dlg.close(); });
+  dlg.addEventListener("close", () => part.flush());
   $("cx").addEventListener("click", () => dlg.close());
   $("cclose2").addEventListener("click", () => dlg.close());
   form.addEventListener("submit", async e => {
     e.preventDefault();
     if (!form.reportValidity()) return;
     const nome = $("c2-nome").value.trim(), whats = $("c2-whats").value.trim();
+    part.done();
     const btn = $("c2-send"); btn.disabled = true; btn.textContent = "Enviando...";
     if (!$("c2-site").value) await sbInsert("consorcio_bevilaqua", { nome, whatsapp: whats, tipo: ans.tipo || null, credito: ans.credito || null, parcela: ans.parcela || null, prazo: ans.prazo || null, origem: "Site, formulário de consórcio" });
     track("Lead", { origem: "consorcio" });

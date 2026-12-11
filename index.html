@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bevilaqua Veículos | Carros seminovos</title>
+<meta name="description" content="Carros seminovos revisados, com vista 360°, fotos reais e atendimento direto pelo WhatsApp. Veja o estoque, faça a análise de financiamento e venda ou consigne o seu carro.">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Bevilaqua Veículos">
+<meta property="og:title" content="Bevilaqua Veículos | Carros seminovos">
+<meta property="og:description" content="Veja o estoque com vista 360° e fotos reais e fale direto com a loja pelo WhatsApp.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"AutoDealer","name":"Bevilaqua Veículos","sameAs":["https://www.instagram.com/bevilaquaveiculos/"],"telephone":"+5514996200203","email":"bevilaquaveiculos@gmail.com","address":{"@type":"PostalAddress","streetAddress":"R. Paraná, 811, Centro","addressLocality":"Ourinhos","addressRegion":"SP","postalCode":"19900-021","addressCountry":"BR"},"openingHours":["Mo-Fr 09:00-18:00","Sa 09:00-13:00"],"description":"Loja de carros seminovos, consignados e consórcio."}</script>
+<meta name="claude:search" content="Site de uma loja de carros seminovos em Ourinhos organizado em abas: início com a história da loja, carros em grade com janela de detalhes e vista 360, venda seu carro, clientes, consórcio com formulário interativo, contato e análise no Mercado Livre. Visual preto com vermelho.">
+<script>try{var t=localStorage.getItem("bq-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+/* Plano: estilo vitrine Apple. Nav fina translúcida, hero tipográfico, tiles, uma seção por carro alternando escuro/claro, barra local fixa, visualizador 360 por arraste, cartões de itens (bento). */
+:root{
+  --red:#e5173f;
+  --bg:#000;--fg:#f5f5f7;--fg2:#d2d2d7;--mu:#a1a1a6;--card:#141415;--card2:#1c1c1e;--line:#2c2c2e;--line2:#3a3a3c;--acc:#ff4d6d;
+  --tint:#1d1214;--tintline:#3a1c24;--navbg:rgba(0,0,0,.86);--navbg2:rgba(0,0,0,.97);--btn-bd:rgba(255,255,255,.16);
+  --serif:"Playfair Display","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --font:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg);color-scheme:dark;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--font);background:var(--bg);color:var(--fg);line-height:1.47;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img,canvas{max-width:100%;display:block}
+h1,h2,h3{text-wrap:balance;letter-spacing:-.03em;line-height:1.05}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+.dark,.light{background:var(--bg);color:var(--fg)}
+.lnk{color:var(--acc);font-size:21px;display:inline-flex;gap:4px;align-items:center}
+.lnk:hover{text-decoration:underline}
+.pill{display:inline-block;background:var(--red);color:#fff;font-size:17px;padding:10px 22px;border-radius:980px;transition:background .2s}
+.pill:hover{background:#c9102f}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<style>
+button.lnk{background:none;border:0;font-family:inherit;cursor:pointer;padding:0}
+html.lock{overflow:hidden}
+dialog.det{border:1px solid var(--line);width:min(980px,96vw);max-height:92vh;border:0;border-radius:28px;padding:0;overflow:auto;margin:auto;overscroll-behavior:contain}
+dialog.det::backdrop{background:rgba(0,0,0,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.dhead{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 22px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.dhead b{font-size:21px;font-weight:600;letter-spacing:-.01em}
+.dhead .x{width:36px;height:36px;border-radius:50%;border:0;background:var(--line);color:var(--fg);font-size:16px;cursor:pointer}
+.dhead .x:hover{background:var(--line2)}
+.det .shots{margin-top:26px}
+.det .shots figure:only-child{flex-basis:100%}
+.det .bento{margin-top:22px;padding-bottom:6px}
+.dcta{text-align:center;padding:26px 22px 34px}
+</style>
+<style id="premium">
+@font-face{font-family:"Inter";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:500;font-style:normal;font-display:swap;src:url(fonts/inter-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/inter-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Playfair Display";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/playfair-display-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Playfair Display";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/playfair-display-latin-700-normal.woff2) format("woff2")}
+
+/* ===== Tema claro ===== */
+html[data-theme="light"]{color-scheme:light;--bg:#ffffff;--fg:#111113;--fg2:#3a3a3d;--mu:#6b6b72;--card:#f4f4f6;--card2:#eaeaee;--line:#e3e3e8;--line2:#cdcdd3;--acc:#c80f33;
+  --tint:#fff1f3;--tintline:#f1c5ce;--navbg:rgba(255,255,255,.88);--navbg2:rgba(255,255,255,.99);--btn-bd:#000}
+html[data-theme="light"] .cx{color:var(--fg)}
+html[data-theme="light"] dialog.cflow{background:radial-gradient(ellipse at 80% 0%,rgba(229,23,63,.10),transparent 55%),#fff}
+html[data-theme="light"] dialog.det::backdrop{background:rgba(0,0,0,.45)}
+html[data-theme="light"] .wafab{box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.logobar{background:#000}
+.themebtn{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--card2);border:1px solid var(--line);color:var(--fg);cursor:pointer;padding:0}
+.themebtn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.themebtn .i-moon{display:none}
+html[data-theme="light"] .themebtn .i-sun{display:none}
+html[data-theme="light"] .themebtn .i-moon{display:block}
+.navr{display:flex;align-items:center;gap:8px;flex:none}
+
+/* ===== Tipografia premium ===== */
+body{font-family:var(--font);font-weight:400;text-rendering:optimizeLegibility}
+h1,h2,h3,.dhead b,.hstats b,#cq{font-family:var(--serif);font-weight:700;letter-spacing:-.012em;line-height:1.12}
+.eyebrow:not(#_){font-family:var(--font);text-transform:uppercase;letter-spacing:.18em;font-size:12.5px;font-weight:600;color:var(--acc)}
+.item .eyebrow:not(#_){letter-spacing:.07em;font-size:10.5px}
+.lead,.sub{font-weight:400}
+.item h2{font-weight:600}
+
+/* ===== Botões: preto piano, sólidos ===== */
+.pill:not(#_){display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center;cursor:pointer;color:#fff;font-family:var(--font);font-weight:600;font-size:16px;letter-spacing:.01em;line-height:1.2;padding:14px 28px;border-radius:14px;border:1px solid var(--btn-bd);
+  background:linear-gradient(180deg,#34343a 0%,#17171a 46%,#050506 52%,#0d0d10 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -2px 0 var(--red),0 12px 22px -10px rgba(0,0,0,.6);
+  transition:transform .15s ease,filter .2s ease,box-shadow .2s ease}
+.pill:not(#_):hover{filter:brightness(1.18);transform:translateY(-1px)}
+.pill:not(#_):active{transform:translateY(0);filter:brightness(.95)}
+.pill:not(#_):disabled{opacity:.6;cursor:default;transform:none}
+.pill.big:not(#_){font-size:17.5px;padding:17px 36px;border-radius:16px}
+.pill.ghost:not(#_){background:transparent;color:var(--fg);border:1px solid var(--line2);box-shadow:none}
+.pill.ghost:not(#_):hover{background:var(--card2);filter:none}
+.navcta:not(#_){background:var(--red);color:#fff;border-radius:12px;padding:9px 16px;font-weight:600;letter-spacing:.01em;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.navcta:not(#_):hover{background:#c9102f}
+.menupanel a.hot:not(#_){background:var(--red);color:#fff;border-radius:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.menubtn:not(#_){background:var(--card2);color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:9px 14px}
+.menubtn .bars{background:var(--fg);box-shadow:0 -5px 0 var(--fg),0 5px 0 var(--fg)}
+.menupanel a{border-radius:14px}
+.qopt{border-radius:16px;font-family:var(--font)}
+.qopt:hover{background:var(--card2)}
+.item{border-radius:22px}
+.hstats div,.happy,.perks div,.cform,.cok{border-radius:22px}
+</style>
+<style id="premium2">
+@font-face{font-family:"Russo One";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/russo-one-latin-400-normal.woff2) format("woff2")}
+:root{--logo:"Russo One","Archivo Black","Arial Black",Impact,sans-serif;--ease:cubic-bezier(.22,.8,.24,1)}
+
+/* ===== Títulos na fonte do logo ===== */
+h1,h2,h3,.dhead b,.hstats b,#cq,.item h2,.cok h3{font-family:var(--logo)!important;font-weight:400!important;letter-spacing:.005em!important;line-height:1.14}
+h1{letter-spacing:0!important}
+
+/* ===== Botão "Ver mais" ===== */
+.menubtn:not(#_){position:relative;overflow:hidden;gap:10px;justify-content:center;min-width:168px;padding:11px 22px;border-radius:14px;color:#fff;font-weight:600;font-size:15px;letter-spacing:.03em;border:1px solid var(--btn-bd);
+  background:linear-gradient(180deg,#34343a 0%,#17171a 46%,#050506 52%,#0d0d10 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -2px 0 var(--red),0 10px 20px -10px rgba(0,0,0,.6);transition:transform .2s var(--ease),filter .2s}
+.menubtn:not(#_):hover{filter:brightness(1.18)}
+.menubtn:not(#_):active{transform:scale(.97)}
+.menubtn .chev{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s var(--ease)}
+.menubtn[aria-expanded="true"] .chev{transform:rotate(180deg)}
+@media(max-width:760px){.menubtn:not(#_){flex:1 1 auto;max-width:230px}.navr{margin-left:10px}}
+
+/* ===== Painel de links premium ===== */
+.menupanel{padding:16px;gap:10px;border-radius:0 0 26px 26px;box-shadow:0 30px 60px -20px rgba(0,0,0,.55)}
+.menupanel a:not(#_){position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:15px 16px;border-radius:14px;font-weight:600;font-size:15.5px;letter-spacing:.01em;color:#fff;border:1px solid var(--btn-bd);
+  background:linear-gradient(180deg,#34343a 0%,#17171a 46%,#050506 52%,#0d0d10 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.26),0 8px 16px -10px rgba(0,0,0,.6);transition:transform .25s var(--ease),filter .2s}
+.menupanel a:not(#_)::after{content:"";width:7px;height:7px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);opacity:.55;transition:transform .25s var(--ease),opacity .2s}
+.menupanel a:not(#_):hover{transform:translateY(-2px);filter:brightness(1.2)}
+.menupanel a:not(#_):hover::after{transform:translateX(3px) rotate(45deg);opacity:1}
+.menupanel a[aria-current="page"]:not(#_){box-shadow:inset 0 1px 0 rgba(255,255,255,.26),inset 0 -2px 0 var(--red),0 8px 16px -10px rgba(0,0,0,.6)}
+.menupanel a.hot:not(#_){background:linear-gradient(180deg,#ff3b5f 0%,#e5173f 50%,#b50f2f 100%);border-color:rgba(255,255,255,.25)}
+.menupanel:not([hidden]) a{animation:mpin .45s var(--ease) both}
+.menupanel:not([hidden]) a:nth-child(2){animation-delay:.04s}.menupanel:not([hidden]) a:nth-child(3){animation-delay:.08s}.menupanel:not([hidden]) a:nth-child(4){animation-delay:.12s}
+.menupanel:not([hidden]) a:nth-child(5){animation-delay:.16s}.menupanel:not([hidden]) a:nth-child(6){animation-delay:.2s}.menupanel:not([hidden]) a:nth-child(7){animation-delay:.24s}
+@keyframes mpin{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+
+/* links do desktop */
+@media(min-width:761px){.gnav ul a:not(#_){border-radius:12px;padding:8px 14px;border:1px solid transparent;transition:background .2s,color .2s}
+.gnav ul a:not(#_):hover{background:var(--card2)}
+.gnav ul a[aria-current="page"]:not(#_){background:var(--card2);border-color:var(--line2);box-shadow:inset 0 -2px 0 var(--red)}}
+
+/* ===== Efeitos ===== */
+.progress{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--red),#ff6b85);z-index:90;pointer-events:none}
+.layer:not([hidden]){animation:layin .6s var(--ease) both}
+@keyframes layin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+.rv{opacity:0;transform:translateY(26px) scale(.985);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0s);will-change:opacity,transform}
+.rv.in{opacity:1;transform:none}
+
+/* brilho que passa nos botões */
+.pill:not(#_),.menubtn:not(#_),.navcta:not(#_){position:relative;overflow:hidden}
+.pill:not(#_)::after,.menubtn:not(#_)::after,.navcta:not(#_)::after{content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-18deg);pointer-events:none}
+.pill:not(#_):hover::after,.menubtn:not(#_):hover::after,.navcta:not(#_):hover::after{animation:shine .9s var(--ease)}
+.pill.ghost:not(#_)::after{display:none}
+@keyframes shine{to{left:130%}}
+.navcta:not(#_){animation:pulse 3.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 0 0 0 rgba(229,23,63,.5)}50%{box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 0 0 9px rgba(229,23,63,0)}}
+
+/* cards */
+.item{transition:transform .45s var(--ease),border-color .3s,box-shadow .45s var(--ease)}
+.item:hover{transform:translateY(-6px);border-color:var(--red);box-shadow:0 22px 40px -22px rgba(229,23,63,.5)}
+.item .cphoto img,.item .cphoto{transition:transform .7s var(--ease)}
+.item:hover .cphoto img{transform:scale(1.07)}
+.item .cphoto{overflow:hidden}
+.hstats div,.happy,.perks div{transition:transform .4s var(--ease),border-color .3s}
+.hstats div:hover,.perks div:hover{transform:translateY(-4px);border-color:var(--red)}
+.qopt{transition:transform .25s var(--ease),background .2s,border-color .2s}
+.qopt:hover{transform:translateX(6px);border-color:var(--red)}
+.cin{animation:cinx .5s var(--ease) both}
+
+/* fundo da home com brilho que respira */
+.home{position:relative;overflow:hidden}
+.home::before{content:"";position:absolute;left:50%;top:-140px;width:130%;height:560px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(229,23,63,.22),transparent 70%);animation:breathe 7s ease-in-out infinite;pointer-events:none}
+.home>*{position:relative}
+@keyframes breathe{0%,100%{opacity:.55;transform:translateX(-50%) scale(1)}50%{opacity:1;transform:translateX(-50%) scale(1.12)}}
+html[data-theme="light"] .home::before{background:radial-gradient(closest-side,rgba(229,23,63,.13),transparent 70%)}
+
+/* logo flutuando de leve */
+.logobar img{animation:floaty 6s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+
+@media(prefers-reduced-motion:reduce){
+ .rv{opacity:1;transform:none;transition:none}
+ .layer:not([hidden]),.logobar img,.home::before,.navcta,.menupanel:not([hidden]) a,.cin{animation:none!important}
+ .item:hover,.hstats div:hover,.perks div:hover,.qopt:hover{transform:none}
+}
+</style>
+</head>
+<body>
+
+<style>
+[hidden]{display:none!important}
+.logobar{background:#000;text-align:center;padding:20px 16px 12px}
+.logobar img{width:min(340px,68vw);height:auto;display:inline-block}
+.gnav{position:sticky;top:0;z-index:50;background:var(--navbg);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.gnav .wrap{display:flex;align-items:center;justify-content:center;gap:30px;height:52px;max-width:1080px;overflow-x:auto;scrollbar-width:none}
+.gnav .wrap::-webkit-scrollbar{display:none}
+.gnav ul{display:flex;gap:28px;list-style:none;padding:0;white-space:nowrap}
+.gnav ul a{font-size:14px;color:var(--mu);padding:7px 0;border-bottom:2px solid transparent}
+.gnav ul a:hover{color:var(--fg)}
+.gnav ul a[aria-current="page"]{color:var(--fg);border-color:var(--red)}
+.navcta{flex:none;background:var(--red);color:#fff;font-size:13px;font-weight:600;padding:8px 16px;border-radius:980px;white-space:nowrap;transition:background .2s}
+.navcta:hover{background:#c9102f}
+.navcta[aria-current="page"]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--red)}
+.navcta .s{display:none}
+.gnav ul .s{display:none}
+.menubtn{display:none;align-items:center;gap:9px;background:var(--card2);color:var(--fg);border:0;border-radius:980px;padding:8px 15px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.menubtn .bars{width:16px;height:2px;background:var(--fg);border-radius:2px;box-shadow:0 -5px 0 var(--fg),0 5px 0 var(--fg)}
+.menupanel{position:absolute;left:0;right:0;top:100%;background:var(--navbg2);border-bottom:1px solid var(--line);padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:640px;margin:0 auto;border-radius:0 0 22px 22px}
+.menupanel a{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 16px;font-size:16px;font-weight:600;color:var(--fg)}
+.menupanel a[aria-current="page"]{border-color:var(--red)}
+.menupanel a.hot{grid-column:1/-1;background:var(--red);border-color:var(--red);text-align:center}
+@media(max-width:760px){.gnav .wrap{justify-content:space-between;padding:0 14px}.gnav ul{display:none}.menubtn{display:inline-flex}.navcta{padding:8px 14px;font-size:13px}.navcta .l{display:none}.navcta .s{display:inline}}
+@media(min-width:761px){.menupanel{display:none!important}}
+</style>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="logobar"><a href="#inicio" aria-label="Bevilaqua Veículos, início"><img src="img/logo-top.png" alt="Bevilaqua Veículos. Confiança que te leva mais longe!"></a></div>
+<nav class="gnav" aria-label="Principal">
+  <div class="wrap">
+    <button class="menubtn" id="menubtn" type="button" aria-expanded="false" aria-controls="menupanel"><span class="vm">Ver mais</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+    <ul>
+      <li><a data-tab="inicio" href="#inicio">Início</a></li>
+      <li><a data-tab="estoque" href="#estoque">Carros</a></li>
+      <li><a data-tab="venda" href="#venda">Venda seu carro</a></li>
+      <li><a data-tab="clientes" href="#clientes">Clientes</a></li>
+      <li><a data-tab="consorcio" href="#consorcio">Consórcio</a></li>
+      <li><a data-tab="contato" href="#contato">Contato</a></li>
+    </ul>
+    <div class="navr">
+      <button class="themebtn" id="themebtn" type="button" aria-label="Mudar para o tema claro"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7z"/></svg></button>
+      <a class="navcta" data-tab="analise" href="#analise"><span class="l">Faça sua análise agora mesmo</span><span class="s">Análise</span></a>
+    </div>
+  </div>
+  <div class="menupanel" id="menupanel" hidden>
+    <a data-tab="inicio" href="#inicio">Início</a>
+    <a data-tab="estoque" href="#estoque">Carros</a>
+    <a data-tab="venda" href="#venda">Venda seu carro</a>
+    <a data-tab="clientes" href="#clientes">Clientes</a>
+    <a data-tab="consorcio" href="#consorcio">Consórcio</a>
+    <a data-tab="contato" href="#contato">Contato</a>
+    <a class="hot" data-tab="analise" href="#analise">Faça sua análise agora mesmo</a>
+  </div>
+</nav>
+
+<style>
+.find{background:var(--bg);padding:26px 0 12px;text-align:center}
+.find h1{margin-bottom:16px;font-size:clamp(34px,5vw,48px);font-weight:700}
+.find .sub{font-size:clamp(18px,2.4vw,24px);color:var(--mu);margin:10px 0 26px}
+.sbox{position:relative;max-width:640px;margin:0 auto}
+.sbox svg{position:absolute;left:18px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:#86868b}
+.sbox input{width:100%;font:inherit;font-size:19px;padding:15px 18px 15px 50px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--fg)}
+.sbox input:focus{outline:2px solid var(--red);outline-offset:2px;border-color:transparent}
+.lbl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);margin:26px 0 10px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.chip{font:inherit;font-size:17px;padding:9px 20px;border-radius:980px;border:1px solid var(--fg2);background:#fff;color:#1d1d1f;cursor:pointer;transition:.2s}
+.chip small{color:#86868b;font-size:14px;margin-left:4px}
+.chip:hover{border-color:#86868b}
+.chip[aria-pressed="true"]{background:#1d1d1f;border-color:#1d1d1f;color:#fff}
+.chip[aria-pressed="true"] small{color:var(--fg2)}
+.chip.bchip{font-size:19px;font-weight:600;padding:11px 26px}
+.frow{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center}
+.frow select{font:inherit;font-size:17px;padding:9px 16px;border-radius:980px;border:1px solid var(--fg2);background:#fff;color:#1d1d1f}
+.clear{background:none;border:0;font:inherit;font-size:17px;color:var(--acc);cursor:pointer;padding:9px 12px}
+.clear:hover{text-decoration:underline}
+#count{margin-top:14px;color:var(--mu);font-size:15px}
+#empty{padding:80px 22px;text-align:center;background:var(--bg)}
+#empty h2{font-size:32px;margin-bottom:8px}
+#empty p{color:var(--mu);font-size:19px;margin-bottom:18px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+<style>
+.home{padding:56px 0 90px;text-align:center}
+.home .eyebrow{font-size:19px;font-weight:600;color:var(--acc);margin-bottom:8px}
+.home h1{font-size:clamp(38px,7vw,76px);font-weight:700;line-height:1.04}
+.home h1 em{font-style:normal;color:var(--red)}
+.home .lead{font-size:clamp(19px,2.6vw,26px);color:var(--mu);margin:16px auto 26px;max-width:28ch;line-height:1.25}
+.home .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.home .cta .pill{border:0;cursor:pointer;font-family:inherit;font-size:18px;padding:14px 26px}
+.home .cta .pill.ghost{background:transparent;border:1px solid var(--line2)}
+.home .cta .pill.ghost:hover{background:var(--card2)}
+.home .story{max-width:640px;margin:56px auto 0;font-size:clamp(18px,2.2vw,21px);line-height:1.5;color:var(--fg2);padding:0 4px}
+.hstats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:760px;margin:36px auto 0}
+.hstats div{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 10px}
+.hstats b{display:block;font-size:clamp(28px,6vw,44px);font-weight:700;color:var(--fg);letter-spacing:-.02em}
+.hstats span{display:block;color:var(--mu);font-size:14px;margin-top:4px;line-height:1.3}
+.happy{max-width:760px;margin:14px auto 0;background:linear-gradient(135deg,var(--tint),var(--card));border:1px solid var(--tintline);border-radius:26px;padding:28px 26px;text-align:left}
+.happy h3{font-size:clamp(22px,3.6vw,28px);font-weight:700;margin-bottom:8px}
+.happy p{color:var(--fg2);font-size:17px;line-height:1.5}
+.svc{max-width:760px;margin:36px auto 0;text-align:left}
+.svc h3{font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);margin-bottom:12px;text-align:center}
+.svc ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.svc li{background:var(--card);border:1px solid var(--line);border-radius:980px;padding:10px 18px;font-size:16px}
+.quick{max-width:760px;margin:44px auto 0}
+.quick h3{font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);margin-bottom:12px}
+.quick div{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.quick a{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 14px;font-weight:600;font-size:16px}
+.quick a:hover{border-color:var(--red)}
+@media(max-width:480px){.hstats{gap:8px}.hstats div{padding:18px 6px}}
+</style>
+<section class="layer home" id="inicio">
+  <div class="wrap">
+    <p class="eyebrow">Bem-vindo</p>
+    <h1>Seja bem-vindo à <em>Bevilaqua Veículos.</em></h1>
+    <p class="lead">Transparência, qualidade e preço justo.</p>
+    <div class="cta">
+      <a class="pill" href="#estoque">Ver os carros</a>
+      <button class="pill ghost" type="button" data-flow>Quero um consórcio</button>
+    </div>
+    <p class="story">Desde 2008 a gente atua no mercado automotivo. Em 2023, o sonho dos irmãos Bruno e Leonardo virou a Bevilaqua Veículos: uma loja 100% familiar, aqui em Ourinhos, onde cada negócio é feito com sinceridade e transparência.</p>
+    <div class="hstats">
+      <div><b>2008</b><span>atuando no mercado automotivo</span></div>
+      <div><b>+10</b><span>anos de boas parcerias</span></div>
+      <div><b>100%</b><span>empresa familiar</span></div>
+    </div>
+    <div class="happy">
+      <h3>Cliente satisfeito vem em primeiro lugar</h3>
+      <p>Bom atendimento, transparência e integridade. Para a gente, o que mais importa é a satisfação de cada cliente que passa por aqui.</p>
+    </div>
+  </div>
+</section>
+
+<section class="layer" id="estoque" hidden>
+<header class="find">
+  <div class="wrap">
+    <h1>Carros</h1>
+    <form class="sbox" role="search" onsubmit="return false">
+      <label class="sr" for="q">Buscar carro</label>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Buscar modelo, ano ou item (ex.: Polo, 2021)" autocomplete="off">
+    </form>
+    <p id="count" aria-live="polite"></p>
+    <button class="clear" type="button" id="clear" hidden>Limpar busca</button>
+  </div>
+</header>
+
+<style>
+.car{padding:0 0 88px;position:relative;border-top:1px solid var(--line)}
+.local{position:sticky;top:48px;z-index:20;height:52px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+.local .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;max-width:1024px}
+.local b{font-size:21px;font-weight:600;letter-spacing:-.01em}
+.local .pill{font-size:12px;padding:5px 13px}
+.car .head{text-align:center;padding:64px 0 8px}
+.car .eyebrow{font-size:19px;font-weight:600;color:var(--acc);margin-bottom:6px}
+.car h2{font-size:clamp(48px,9vw,96px);font-weight:700}
+.car .head p{font-size:clamp(19px,2.6vw,28px);color:var(--mu);max-width:26ch;margin:14px auto 18px;line-height:1.25;letter-spacing:-.01em}
+.car .links{display:flex;gap:26px;justify-content:center;flex-wrap:wrap}
+.car .links .lnk{font-size:19px}
+
+.spinwrap{max-width:980px;margin:28px auto 0;padding:0 22px}
+.spin{position:relative;border-radius:28px;overflow:hidden;background:#000;border:1px solid var(--line);aspect-ratio:1/1.05;touch-action:pan-y;user-select:none;-webkit-user-select:none;outline-offset:4px}
+.spin.ready{cursor:grab}
+.spin.grab{cursor:grabbing}
+.spin img.still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.spin canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .4s}
+.spin.ready canvas{opacity:1}
+.badge360{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:rgba(29,29,31,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--fg);font-size:14px;padding:8px 16px;border-radius:980px;display:flex;gap:8px;align-items:center;white-space:nowrap;pointer-events:none}
+.badge360 svg{width:18px;height:18px}
+.spin.ready .badge360 .soon,.spin:not(.ready) .badge360 .on{display:none}
+.spin.moved .badge360{opacity:0;transition:opacity .5s}
+.dial{display:none;max-width:420px;margin:16px auto 0;padding:0 22px}
+.dial.show{display:block}
+.dial input{width:100%;accent-color:var(--red)}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;max-width:980px;margin:56px auto 0;padding:0 22px;text-align:center}
+.stats div{padding:12px 0}
+.stats strong{display:block;font-size:clamp(36px,6vw,60px);font-weight:700;letter-spacing:-.03em;line-height:1.05}
+.stats span{color:var(--mu);font-size:17px}
+
+.bento{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:980px;margin:48px auto 0;padding:0 22px}
+.bento article{background:var(--card);border-radius:28px;padding:34px 32px}
+.bento h3{font-size:28px;font-weight:700;margin-bottom:14px}
+.bento ul{list-style:none;padding:0;display:grid;gap:9px;color:var(--mu);font-size:19px;line-height:1.3}
+.bento li{color:var(--fg)}
+.bento li::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acc);margin-right:12px;vertical-align:middle}
+.bento .wide{grid-column:1/-1}
+@media(max-width:700px){.bento{grid-template-columns:1fr}.bento article{padding:26px 24px}.spin{aspect-ratio:1/1.1}}
+</style>
+
+<div id="empty" hidden><h2>Nenhum carro encontrado.</h2><p>Tente outra busca.</p><button class="pill" id="reset2" type="button" style="border:0;cursor:pointer;font-family:inherit">Limpar busca</button></div>
+
+<style>
+.list{max-width:860px;margin:0 auto;padding:10px 14px 60px;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.item{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 10px 10px;text-align:center;cursor:pointer;transition:border-color .2s}
+.item:hover{border-color:var(--line2)}
+.item:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.item .eyebrow{font-size:12px;font-weight:600;color:var(--acc);margin-bottom:2px}
+.item h2{font-size:clamp(17px,4.6vw,22px);font-weight:700;line-height:1.15}
+.item .meta{color:var(--mu);font-size:12.5px;margin:4px 0 10px;line-height:1.3}
+.cphoto{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 62%;border-radius:14px;margin:auto 0 0}
+.item>.acts{display:none}
+.soonbox{padding:34px 22px 6px;text-align:center}
+.soonbox p{color:var(--mu);font-size:17px;margin-top:16px;max-width:34ch;margin-inline:auto}
+.soonbox .cphoto{max-width:520px;margin:0 auto}
+.acts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.cphoto.ph{font-size:13px!important;display:flex;align-items:center;justify-content:center;background:var(--card);border:1px dashed var(--line2);color:var(--mu);font-size:15px;font-weight:600;letter-spacing:.01em}
+.grp{max-width:720px;margin:10px auto 0;padding:34px 22px 4px;text-align:center}
+.grp h2{font-size:clamp(30px,5.5vw,40px);font-weight:700}
+.grp p{color:var(--mu);font-size:17px;margin-top:6px}
+button.pill{border:0;cursor:pointer;font-family:inherit}
+.pill.ghost{background:transparent;border:1px solid var(--line2);color:var(--fg)}
+.pill.ghost:hover{background:var(--card2)}
+.det .spin{aspect-ratio:4/3}
+.det .stats{margin-top:32px}
+.foot-lead{display:none}
+</style>
+<div class="list">
+  <article class="item" id="polo" data-name="Volkswagen Polo 1.0 2024" data-brand="Volkswagen" data-body="hatch" data-year="2024" data-auto="0">
+    <p class="eyebrow">Volkswagen · Branco</p>
+    <h2>Polo</h2>
+    <p class="meta">1.0 · 2024 · Flex · 40.858 km</p>
+    <img class="cphoto" src="img/polo.jpg" alt="Volkswagen Polo 2024 branco" loading="lazy">
+    <div class="acts"><button class="pill" type="button" data-open="d-polo">Ver detalhes</button><a class="pill ghost wa-car" href="#contato">Chamar no WhatsApp</a></div>
+  <dialog class="det light" id="d-polo" aria-label="Detalhes: Polo · 1.0 2024">
+    <div class="dhead"><b>Polo · 1.0 2024</b><button class="x" type="button" aria-label="Fechar">✕</button></div>
+  <div class="spinwrap">
+    <div class="spin" data-slug="polo" data-frames="36" tabindex="0" aria-label="Polo em 360 graus. Arraste ou use as setas para girar.">
+      <img class="still" src="img/polo.jpg" alt="Volkswagen Polo 1.0 2024 branco">
+      <canvas></canvas>
+      <div class="badge360">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 4 0 1 0 18 0a9 4 0 1 0-18 0"/><path d="M17 8l4 4-4 4" transform="translate(-1 0)"/></svg>
+        <span class="on">Arraste para girar</span><span class="soon">Vista 360° em breve</span>
+      </div>
+    </div>
+    <div class="dial"><input type="range" min="0" max="35" value="0" step="1" aria-label="Girar o carro"></div>
+  </div>
+  <div class="stats"><div><strong>2024</strong><span>Ano</span></div><div><strong>1.0</strong><span>Motor</span></div><div><strong>Flex</strong><span>Combustível</span></div><div><strong>40.858 km</strong><span>Quilometragem</span></div></div>
+  <style>
+  .shots{display:flex;align-items:flex-start;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;max-width:980px;margin:48px auto 0;padding:0 22px 10px;scrollbar-width:thin}
+  .shots figure{flex:0 0 min(88%,560px);scroll-snap-align:center;min-width:0}
+  .shots img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:24px}
+  .shots figcaption{color:var(--mu);font-size:15px;margin-top:10px;padding-left:6px}
+  </style>
+  <div class="shots" tabindex="0" aria-label="Fotos de detalhe do Polo. Deslize para o lado.">
+    <figure><img src="img/polo.jpg" alt="Frente do Polo branco" loading="lazy"><figcaption>Frente</figcaption></figure>
+    <figure><img src="img/polo-interior.jpg" alt="Painel e multimídia do Polo" loading="lazy"><figcaption>Painel e multimídia</figcaption></figure>
+    <figure><img src="img/polo-painel.jpg" alt="Painel de instrumentos do Polo marcando 40.858 km" loading="lazy"><figcaption>Quilometragem real no painel: 40.858 km</figcaption></figure>
+    <figure><img src="img/polo-traseira.jpg" alt="Traseira do Polo branco" loading="lazy"><figcaption>Traseira</figcaption></figure>
+  </div>
+  <div class="bento" id="polo-itens">
+    <article><h3>Conforto</h3><ul><li>Ar-condicionado</li><li>Direção elétrica</li><li>Vidros elétricos</li><li>Trava elétrica</li><li>Porta-malas elétrico</li><li>Limpador e desembaçador traseiro</li></ul></article>
+    <article><h3>Tecnologia</h3><ul><li>Multimídia</li><li>Som com Bluetooth</li><li>Computador de bordo</li><li>Volante multifuncional</li><li>Seta nos retrovisores</li></ul></article>
+    <article><h3>Segurança</h3><ul><li>Airbag e ABS</li></ul></article>
+    <article><h3>Procedência</h3><ul><li>Carro de procedência</li><li>Aceito troca</li></ul></article>
+  </div>
+
+    <div class="dcta"><a class="pill wa-car" href="#contato">Tenho interesse neste carro</a></div>
+  </dialog>
+  </article>
+
+  <article class="item" id="prisma" data-name="Chevrolet Prisma 1.4 LTZ 2017" data-brand="Chevrolet" data-body="sedan" data-year="2017" data-auto="1">
+    <p class="eyebrow">Chevrolet · Preto</p>
+    <h2>Prisma LTZ</h2>
+    <p class="meta">1.4 · 2017 · Flex · Automático</p>
+    <img class="cphoto" src="img/prisma.jpg" alt="Chevrolet Prisma LTZ 2017 preto" loading="lazy">
+    <div class="acts"><button class="pill" type="button" data-open="d-prisma">Ver detalhes</button><a class="pill ghost wa-car" href="#contato">Chamar no WhatsApp</a></div>
+  <dialog class="det light" id="d-prisma" aria-label="Detalhes: Prisma LTZ · 1.4 2017">
+    <div class="dhead"><b>Prisma LTZ · 1.4 2017</b><button class="x" type="button" aria-label="Fechar">✕</button></div>
+  <div class="spinwrap">
+    <div class="spin" data-slug="prisma" data-frames="36" tabindex="0" aria-label="Prisma em 360 graus. Arraste ou use as setas para girar.">
+      <img class="still" src="img/prisma.jpg" alt="Chevrolet Prisma LTZ 2017 preto">
+      <canvas></canvas>
+      <div class="badge360">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 4 0 1 0 18 0a9 4 0 1 0-18 0"/><path d="M17 8l4 4-4 4" transform="translate(-1 0)"/></svg>
+        <span class="on">Arraste para girar</span><span class="soon">Vista 360° em breve</span>
+      </div>
+    </div>
+    <div class="dial"><input type="range" min="0" max="35" value="0" step="1" aria-label="Girar o carro"></div>
+  </div>
+  <div class="stats"><div><strong>2017</strong><span>Ano</span></div><div><strong>1.4</strong><span>Motor</span></div><div><strong>Flex</strong><span>Combustível</span></div><div><strong>6 marchas</strong><span>Câmbio automático</span></div></div>
+    <div class="shots" tabindex="0" aria-label="Fotos do carro. Deslize para o lado.">
+      <figure><img src="img/prisma.jpg" alt="Frente do Prisma LTZ preto" loading="lazy"><figcaption>Frente</figcaption></figure>
+      <figure><img src="img/prisma-traseira.jpg" alt="Traseira do Prisma LTZ preto" loading="lazy"><figcaption>Traseira</figcaption></figure>
+      <figure><img src="img/prisma-interior.jpg" alt="Painel do Prisma LTZ" loading="lazy"><figcaption>Painel</figcaption></figure>
+      <figure><img src="img/prisma-multimidia.jpg" alt="Multimídia MyLink do Prisma mostrando a câmera de ré" loading="lazy"><figcaption>Multimídia com câmera de ré</figcaption></figure>
+      <figure><img src="img/prisma-cambio.jpg" alt="Alavanca do câmbio automático do Prisma" loading="lazy"><figcaption>Câmbio automático</figcaption></figure>
+    </div>
+  <div class="bento" id="prisma-itens">
+    <article><h3>Conforto</h3><ul><li>Ar-condicionado</li><li>Direção hidráulica</li><li>Piloto automático</li><li>Volante com ajuste de altura</li><li>Vidros nas 4 portas</li><li>Retrovisores elétricos</li><li>Porta-malas elétrico</li></ul></article>
+    <article><h3>Tecnologia</h3><ul><li>MyLink com câmera de ré</li><li>Computador de bordo</li><li>Volante multifuncional</li><li>Câmbio automático de 6 marchas</li></ul></article>
+    <article><h3>Visual e segurança</h3><ul><li>Faróis com LED</li><li>Faróis de milha</li><li>Rodas de liga leve</li><li>Airbag e ABS</li></ul></article>
+    <article><h3>Procedência</h3><ul><li>Carro de procedência</li><li>Manual e chave cópia</li><li>Aceito troca</li></ul></article>
+  </div>
+    <div class="dcta"><a class="pill wa-car" href="#contato">Tenho interesse neste carro</a></div>
+  </dialog>
+  </article>
+
+  <article class="item" id="gol" data-name="Volkswagen Gol G7 1.0 2021" data-brand="Volkswagen" data-body="hatch" data-year="2021" data-auto="0">
+    <p class="eyebrow">Volkswagen · Branco</p>
+    <h2>Gol G7</h2>
+    <p class="meta">1.0 · 2021 · Flex</p>
+    <img class="cphoto" src="img/gol.jpg" alt="Volkswagen Gol G7 2021 branco" loading="lazy">
+    <div class="acts"><button class="pill" type="button" data-open="d-gol">Ver detalhes</button><a class="pill ghost wa-car" href="#contato">Chamar no WhatsApp</a></div>
+  <dialog class="det light" id="d-gol" aria-label="Detalhes: Gol G7 · 1.0 2021">
+    <div class="dhead"><b>Gol G7 · 1.0 2021</b><button class="x" type="button" aria-label="Fechar">✕</button></div>
+  <div class="spinwrap">
+    <div class="spin" data-slug="gol" data-frames="36" tabindex="0" aria-label="Gol em 360 graus. Arraste ou use as setas para girar.">
+      <img class="still" src="img/gol.jpg" alt="Volkswagen Gol G7 2021 branco">
+      <canvas></canvas>
+      <div class="badge360">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 4 0 1 0 18 0a9 4 0 1 0-18 0"/><path d="M17 8l4 4-4 4" transform="translate(-1 0)"/></svg>
+        <span class="on">Arraste para girar</span><span class="soon">Vista 360° em breve</span>
+      </div>
+    </div>
+    <div class="dial"><input type="range" min="0" max="35" value="0" step="1" aria-label="Girar o carro"></div>
+  </div>
+  <div class="stats"><div><strong>2021</strong><span>Ano</span></div><div><strong>1.0</strong><span>Motor</span></div><div><strong>Flex</strong><span>Combustível</span></div></div>
+    <div class="shots" tabindex="0" aria-label="Fotos do carro. Deslize para o lado.">
+      <figure><img src="img/gol.jpg" alt="Frente do Gol G7 branco" loading="lazy"><figcaption>Frente</figcaption></figure>
+      <figure><img src="img/gol-traseira.jpg" alt="Traseira do Gol G7 branco" loading="lazy"><figcaption>Traseira</figcaption></figure>
+      <figure><img src="img/gol-interior.jpg" alt="Painel do Gol G7" loading="lazy"><figcaption>Painel</figcaption></figure>
+      <figure><img src="img/gol-cabine.jpg" alt="Cabine do motorista do Gol G7" loading="lazy"><figcaption>Cabine do motorista</figcaption></figure>
+    </div>
+  <div class="bento" id="gol-itens">
+    <article><h3>Conforto</h3><ul><li>Ar-condicionado</li><li>Direção hidráulica</li><li>Vidros elétricos</li><li>Trava elétrica</li><li>Limpador e desembaçador traseiro</li></ul></article>
+    <article><h3>Tecnologia</h3><ul><li>Computador de bordo</li></ul></article>
+    <article><h3>Segurança</h3><ul><li>Airbag e ABS</li></ul></article>
+    <article><h3>Procedência</h3><ul><li>Carro de procedência</li><li>Aceito troca</li></ul></article>
+  </div>
+    <div class="dcta"><a class="pill wa-car" href="#contato">Tenho interesse neste carro</a></div>
+  </dialog>
+  </article>
+
+  <article class="item soon" id="sandero" data-name="Renault Sandero 1.6 2019" data-brand="Renault" data-year="2019" data-auto="0">
+    <p class="eyebrow">Renault</p>
+    <h2>Sandero</h2>
+    <p class="meta">1.6 · 2019</p>
+    <div class="cphoto ph" role="img" aria-label="Fotos em breve"><span>Fotos em breve</span></div>
+    <dialog class="det light" id="d-sandero" aria-label="Detalhes: Renault Sandero 1.6 2019">
+      <div class="dhead"><b>Renault Sandero 1.6 2019</b><button class="x" type="button" aria-label="Fechar">✕</button></div>
+      <div class="soonbox"><div class="cphoto ph" role="img" aria-label="Fotos em breve"><span>Fotos e vista 360° em breve</span></div><p>Estamos preparando as fotos e os detalhes deste carro. Fale com a gente para saber tudo agora.</p></div>
+      <div class="dcta"><a class="pill wa-car" href="#contato">Tenho interesse neste carro</a></div>
+    </dialog>
+  </article>
+  <article class="item soon" id="jetski" data-name="Jet Ski Senado 2011" data-brand="Jet Ski" data-year="2011" data-auto="0">
+    <p class="eyebrow">Jet Ski</p>
+    <h2>Senado</h2>
+    <p class="meta">2011</p>
+    <div class="cphoto ph" role="img" aria-label="Fotos em breve"><span>Fotos em breve</span></div>
+    <dialog class="det light" id="d-jetski" aria-label="Detalhes: Jet Ski Senado 2011">
+      <div class="dhead"><b>Jet Ski Senado 2011</b><button class="x" type="button" aria-label="Fechar">✕</button></div>
+      <div class="soonbox"><div class="cphoto ph" role="img" aria-label="Fotos em breve"><span>Fotos e vista 360° em breve</span></div><p>Estamos preparando as fotos e os detalhes deste carro. Fale com a gente para saber tudo agora.</p></div>
+      <div class="dcta"><a class="pill wa-car" href="#contato">Tenho interesse neste carro</a></div>
+    </dialog>
+  </article>
+  <article class="item soon" id="spacefox" data-name="Volkswagen Spacefox 1.6 Comfortline 2015" data-brand="Volkswagen" data-year="2015" data-auto="0">
+    <p class="eyebrow">Volkswagen</p>
+    <h2>Spacefox</h2>
+    <p class="meta">1.6 Comfortline · 2015 · Flex</p>
+    <div class="cphoto ph" role="img" aria-label="Fotos em breve"><span>Fotos em breve</span></div>
+    <dialog class="det light" id="d-spacefox" aria-label="Detalhes: Volkswagen Spacefox 1.6 Comfortline 2015">
+      <div class="dhead"><b>Volkswagen Spacefox 1.6 Comfortline 2015</b><button class="x" type="button" aria-label="Fechar">✕</button></div>
+      <div class="soonbox"><div class="cphoto ph" role="img" aria-label="Fotos em breve"><span>Fotos e vista 360° em breve</span></div><p>Estamos preparando as fotos e os detalhes deste carro. Fale com a gente para saber tudo agora.</p></div>
+      <div class="dcta"><a class="pill wa-car" href="#contato">Tenho interesse neste carro</a></div>
+    </dialog>
+  </article>
+  <article class="item soon" id="cactus" data-name="Citroën C4 Cactus Feel 1.5 2022" data-brand="Citroën" data-year="2022" data-auto="0">
+    <p class="eyebrow">Citroën</p>
+    <h2>C4 Cactus</h2>
+    <p class="meta">Feel 1.5 · 2022 · Flex</p>
+    <div class="cphoto ph" role="img" aria-label="Fotos em breve"><span>Fotos em breve</span></div>
+    <dialog class="det light" id="d-cactus" aria-label="Detalhes: Citroën C4 Cactus Feel 1.5 2022">
+      <div class="dhead"><b>Citroën C4 Cactus Feel 1.5 2022</b><button class="x" type="button" aria-label="Fechar">✕</button></div>
+      <div class="soonbox"><div class="cphoto ph" role="img" aria-label="Fotos em breve"><span>Fotos e vista 360° em breve</span></div><p>Estamos preparando as fotos e os detalhes deste carro. Fale com a gente para saber tudo agora.</p></div>
+      <div class="dcta"><a class="pill wa-car" href="#contato">Tenho interesse neste carro</a></div>
+    </dialog>
+  </article>
+  <article class="item soon" id="tracker-premier" data-name="Chevrolet Tracker 1.2 Premier 2025" data-brand="Chevrolet" data-year="2025" data-auto="0">
+    <p class="eyebrow">Chevrolet</p>
+    <h2>Tracker</h2>
+    <p class="meta">1.2 Premier · 2025</p>
+    <div class="cphoto ph" role="img" aria-label="Fotos em breve"><span>Fotos em breve</span></div>
+    <dialog class="det light" id="d-tracker-premier" aria-label="Detalhes: Chevrolet Tracker 1.2 Premier 2025">
+      <div class="dhead"><b>Chevrolet Tracker 1.2 Premier 2025</b><button class="x" type="button" aria-label="Fechar">✕</button></div>
+      <div class="soonbox"><div class="cphoto ph" role="img" aria-label="Fotos em breve"><span>Fotos e vista 360° em breve</span></div><p>Estamos preparando as fotos e os detalhes deste carro. Fale com a gente para saber tudo agora.</p></div>
+      <div class="dcta"><a class="pill wa-car" href="#contato">Tenho interesse neste carro</a></div>
+    </dialog>
+  </article>
+  <article class="item soon" id="hb20s-2017" data-name="Hyundai HB20S 1.0 2017" data-brand="Hyundai" data-year="2017" data-auto="0">
+    <p class="eyebrow">Hyundai</p>
+    <h2>HB20S</h2>
+    <p class="meta">1.0 · 2017 · Flex</p>
+    <div class="cphoto ph" role="img" aria-label="Fotos em breve"><span>Fotos em breve</span></div>
+    <dialog class="det light" id="d-hb20s-2017" aria-label="Detalhes: Hyundai HB20S 1.0 2017">
+      <div class="dhead"><b>Hyundai HB20S 1.0 2017</b><button class="x" type="button" aria-label="Fechar">✕</button></div>
+      <div class="soonbox"><div class="cphoto ph" role="img" aria-label="Fotos em breve"><span>Fotos e vista 360° em breve</span></div><p>Estamos preparando as fotos e os detalhes deste carro. Fale com a gente para saber tudo agora.</p></div>
+      <div class="dcta"><a class="pill wa-car" href="#contato">Tenho interesse neste carro</a></div>
+    </dialog>
+  </article>
+  <article class="item soon" id="onix-2025" data-name="Chevrolet Onix LT 1.0 2025" data-brand="Chevrolet" data-year="2025" data-auto="0">
+    <p class="eyebrow">Chevrolet</p>
+    <h2>Onix LT</h2>
+    <p class="meta">1.0 · 2025 · Flex</p>
+    <div class="cphoto ph" role="img" aria-label="Fotos em breve"><span>Fotos em breve</span></div>
+    <dialog class="det light" id="d-onix-2025" aria-label="Detalhes: Chevrolet Onix LT 1.0 2025">
+      <div class="dhead"><b>Chevrolet Onix LT 1.0 2025</b><button class="x" type="button" aria-label="Fechar">✕</button></div>
+      <div class="soonbox"><div class="cphoto ph" role="img" aria-label="Fotos em breve"><span>Fotos e vista 360° em breve</span></div><p>Estamos preparando as fotos e os detalhes deste carro. Fale com a gente para saber tudo agora.</p></div>
+      <div class="dcta"><a class="pill wa-car" href="#contato">Tenho interesse neste carro</a></div>
+    </dialog>
+  </article>
+</div>
+
+<div class="grp" id="grp-cons"><h2>Consignados</h2><p>Carros de clientes, à venda aqui na loja.</p></div>
+<div class="list" id="list-cons">
+  <article class="item soon" id="rampage" data-name="RAM Rampage Laramie 2.0 Turbo Diesel 2024" data-brand="RAM" data-year="2024" data-auto="0">
+    <p class="eyebrow">RAM</p>
+    <h2>Rampage Laramie</h2>
+    <p class="meta">2.0 Turbo Diesel · 2024</p>
+    <div class="cphoto ph" role="img" aria-label="Fotos em breve"><span>Fotos em breve</span></div>
+    <dialog class="det light" id="d-rampage" aria-label="Detalhes: RAM Rampage Laramie 2.0 Turbo Diesel 2024">
+      <div class="dhead"><b>RAM Rampage Laramie 2.0 Turbo Diesel 2024</b><button class="x" type="button" aria-label="Fechar">✕</button></div>
+      <div class="soonbox"><div class="cphoto ph" role="img" aria-label="Fotos em breve"><span>Fotos e vista 360° em breve</span></div><p>Estamos preparando as fotos e os detalhes deste carro. Fale com a gente para saber tudo agora.</p></div>
+      <div class="dcta"><a class="pill wa-car" href="#contato">Tenho interesse neste carro</a></div>
+    </dialog>
+  </article>
+  <article class="item soon" id="bmw-316i" data-name="BMW 316i 2014" data-brand="BMW" data-year="2014" data-auto="0">
+    <p class="eyebrow">BMW</p>
+    <h2>316i</h2>
+    <p class="meta">2014</p>
+    <div class="cphoto ph" role="img" aria-label="Fotos em breve"><span>Fotos em breve</span></div>
+    <dialog class="det light" id="d-bmw-316i" aria-label="Detalhes: BMW 316i 2014">
+      <div class="dhead"><b>BMW 316i 2014</b><button class="x" type="button" aria-label="Fechar">✕</button></div>
+      <div class="soonbox"><div class="cphoto ph" role="img" aria-label="Fotos em breve"><span>Fotos e vista 360° em breve</span></div><p>Estamos preparando as fotos e os detalhes deste carro. Fale com a gente para saber tudo agora.</p></div>
+      <div class="dcta"><a class="pill wa-car" href="#contato">Tenho interesse neste carro</a></div>
+    </dialog>
+  </article>
+  <article class="item soon" id="sw4" data-name="Toyota SW4 SRX 2.8 Turbo Diesel 2023" data-brand="Toyota" data-year="2023" data-auto="0">
+    <p class="eyebrow">Toyota</p>
+    <h2>SW4 SRX</h2>
+    <p class="meta">2.8 Turbo Diesel · 2023</p>
+    <div class="cphoto ph" role="img" aria-label="Fotos em breve"><span>Fotos em breve</span></div>
+    <dialog class="det light" id="d-sw4" aria-label="Detalhes: Toyota SW4 SRX 2.8 Turbo Diesel 2023">
+      <div class="dhead"><b>Toyota SW4 SRX 2.8 Turbo Diesel 2023</b><button class="x" type="button" aria-label="Fechar">✕</button></div>
+      <div class="soonbox"><div class="cphoto ph" role="img" aria-label="Fotos em breve"><span>Fotos e vista 360° em breve</span></div><p>Estamos preparando as fotos e os detalhes deste carro. Fale com a gente para saber tudo agora.</p></div>
+      <div class="dcta"><a class="pill wa-car" href="#contato">Tenho interesse neste carro</a></div>
+    </dialog>
+  </article>
+  <article class="item soon" id="hb20s-evolution" data-name="Hyundai HB20 S Evolution 1.0 GTDI 2020" data-brand="Hyundai" data-year="2020" data-auto="0">
+    <p class="eyebrow">Hyundai</p>
+    <h2>HB20 S Evolution</h2>
+    <p class="meta">1.0 GTDI · 2020 · Flex</p>
+    <div class="cphoto ph" role="img" aria-label="Fotos em breve"><span>Fotos em breve</span></div>
+    <dialog class="det light" id="d-hb20s-evolution" aria-label="Detalhes: Hyundai HB20 S Evolution 1.0 GTDI 2020">
+      <div class="dhead"><b>Hyundai HB20 S Evolution 1.0 GTDI 2020</b><button class="x" type="button" aria-label="Fechar">✕</button></div>
+      <div class="soonbox"><div class="cphoto ph" role="img" aria-label="Fotos em breve"><span>Fotos e vista 360° em breve</span></div><p>Estamos preparando as fotos e os detalhes deste carro. Fale com a gente para saber tudo agora.</p></div>
+      <div class="dcta"><a class="pill wa-car" href="#contato">Tenho interesse neste carro</a></div>
+    </dialog>
+  </article>
+  <article class="item soon" id="kicks" data-name="Nissan Kicks S 1.6 2019" data-brand="Nissan" data-year="2019" data-auto="0">
+    <p class="eyebrow">Nissan</p>
+    <h2>Kicks S</h2>
+    <p class="meta">1.6 · 2019 · Flex</p>
+    <div class="cphoto ph" role="img" aria-label="Fotos em breve"><span>Fotos em breve</span></div>
+    <dialog class="det light" id="d-kicks" aria-label="Detalhes: Nissan Kicks S 1.6 2019">
+      <div class="dhead"><b>Nissan Kicks S 1.6 2019</b><button class="x" type="button" aria-label="Fechar">✕</button></div>
+      <div class="soonbox"><div class="cphoto ph" role="img" aria-label="Fotos em breve"><span>Fotos e vista 360° em breve</span></div><p>Estamos preparando as fotos e os detalhes deste carro. Fale com a gente para saber tudo agora.</p></div>
+      <div class="dcta"><a class="pill wa-car" href="#contato">Tenho interesse neste carro</a></div>
+    </dialog>
+  </article>
+  <article class="item soon" id="tracker-turbo" data-name="Chevrolet Tracker 1.0 Turbo 2021" data-brand="Chevrolet" data-year="2021" data-auto="0">
+    <p class="eyebrow">Chevrolet</p>
+    <h2>Tracker</h2>
+    <p class="meta">1.0 Turbo · 2021 · Flex</p>
+    <div class="cphoto ph" role="img" aria-label="Fotos em breve"><span>Fotos em breve</span></div>
+    <dialog class="det light" id="d-tracker-turbo" aria-label="Detalhes: Chevrolet Tracker 1.0 Turbo 2021">
+      <div class="dhead"><b>Chevrolet Tracker 1.0 Turbo 2021</b><button class="x" type="button" aria-label="Fechar">✕</button></div>
+      <div class="soonbox"><div class="cphoto ph" role="img" aria-label="Fotos em breve"><span>Fotos e vista 360° em breve</span></div><p>Estamos preparando as fotos e os detalhes deste carro. Fale com a gente para saber tudo agora.</p></div>
+      <div class="dcta"><a class="pill wa-car" href="#contato">Tenho interesse neste carro</a></div>
+    </dialog>
+  </article>
+</div>
+</section>
+
+
+
+
+<style>
+.qz,.an{padding:64px 0 90px;text-align:center}
+.qz .eyebrow,.an .eyebrow{font-size:19px;font-weight:600;color:var(--acc);margin-bottom:8px}
+.qz h2,.an h2{font-size:clamp(36px,6.5vw,68px);font-weight:700}
+.qz .lead,.an .lead{font-size:clamp(18px,2.4vw,23px);color:var(--mu);margin:16px auto 30px;max-width:30ch;line-height:1.3}
+.qbox{max-width:620px;margin:0 auto}
+.qtop{display:flex;justify-content:space-between;align-items:center;color:var(--mu);font-size:15px;margin-bottom:12px}
+.qback{background:none;border:0;color:var(--mu);font:inherit;cursor:pointer;padding:4px 0}
+.qback:hover{color:var(--fg)}
+.qbar{height:6px;border-radius:6px;background:var(--line);overflow:hidden;margin-bottom:34px}
+.qbar i{display:block;height:100%;width:0;background:var(--red);transition:width .35s}
+#cq{font-size:clamp(26px,4.4vw,36px);font-weight:700;margin-bottom:24px}
+.qopts{display:grid;gap:12px}
+.qopt{font:inherit;font-size:19px;padding:18px 20px;border-radius:18px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer;text-align:left;transition:border-color .2s,background .2s}
+.qopt:hover{border-color:var(--red)}
+.qopt.on{border-color:var(--red);background:var(--tint)}
+.qform{text-align:left;display:grid;gap:14px}
+.qform label{display:block;font-size:14px;color:var(--mu);margin-bottom:6px}
+.qform input[type=text],.qform input[type=tel]{width:100%;font:inherit;font-size:18px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--fg)}
+.qform input:focus{outline:2px solid var(--red);outline-offset:1px;border-color:transparent}
+.qform .ok{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mu)}
+.qform .ok input{margin-top:3px;accent-color:var(--red)}
+.qform .pill{width:100%;font-size:18px;padding:15px}
+.qdone h2{font-size:clamp(34px,6vw,56px)}
+.qdone .acts{margin-top:8px}
+.an .pill.big{font-size:20px;padding:16px 34px}
+.an .auto{margin-top:22px;color:var(--mu);font-size:16px}
+.an .auto b{color:var(--fg)}
+</style>
+
+
+<section class="layer an" id="analise" hidden>
+  <div class="wrap">
+    <p class="eyebrow">Mercado Livre</p>
+    <h2>Faça sua análise agora mesmo.</h2>
+    <p class="lead">Faça o cálculo direto no Mercado Livre. Toque no botão e a gente leva você até lá.</p>
+    <a class="pill big" id="an-go" href="#analise" target="_blank" rel="noopener">Ir para o Mercado Livre</a>
+    <p class="auto" id="an-auto" hidden>Levando você ao Mercado Livre em <b id="an-time">6</b>s. <button class="clear" id="an-cancel" type="button">Cancelar</button></p>
+  </div>
+</section>
+
+<style>
+.clients{background:var(--bg);border-top:1px solid var(--line);padding:96px 0;text-align:center}
+.clients .eyebrow,.cons .eyebrow{font-size:19px;font-weight:600;color:var(--acc);margin-bottom:8px}
+.clients h2{font-size:clamp(36px,6vw,64px);font-weight:700}
+.clients .sub{font-size:clamp(18px,2.4vw,24px);color:var(--mu);margin:12px auto 40px;max-width:30ch;line-height:1.25}
+.depo{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;text-align:left}
+.depo article{background:var(--card);border-radius:28px;padding:30px 28px;display:flex;flex-direction:column;gap:20px}
+.depo blockquote{font-size:20px;line-height:1.4;letter-spacing:-.01em;margin:0}
+.depo blockquote::before{content:"“";display:block;font-size:56px;line-height:.6;color:var(--red);margin-bottom:8px}
+.depo .who{display:flex;align-items:center;gap:12px;margin-top:auto}
+.depo .who img{width:48px;height:48px;border-radius:50%;object-fit:cover}
+.depo .who b{display:block;font-size:17px}
+.depo .who span{color:var(--mu);font-size:14px}
+.depo .slot{background:transparent;border:1px dashed var(--line2);color:var(--mu);align-items:center;justify-content:center;min-height:190px;text-align:center;font-size:17px}
+
+.cons{position:relative;overflow:hidden;background:var(--bg);border-top:1px solid var(--line);padding:110px 0}
+.cons::before{content:"";position:absolute;right:-10%;top:-20%;width:70%;height:100%;background:radial-gradient(closest-side,rgba(229,23,63,.24),transparent);pointer-events:none}
+.cons .wrap{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.cons h2{font-size:clamp(42px,7.5vw,88px);font-weight:700}
+.cons h2 em{font-style:normal;color:var(--red)}
+.cons .lead{font-size:clamp(19px,2.4vw,24px);color:var(--mu);margin-top:22px;max-width:30ch;line-height:1.3;letter-spacing:-.01em}
+.cform,.cok{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:30px}
+.cform h3{font-size:26px;font-weight:700;margin-bottom:18px}
+.cform .f{margin-bottom:14px}
+.cform label{display:block;font-size:14px;color:var(--mu);margin-bottom:6px}
+.cform input[type=text],.cform input[type=tel],.cform textarea{width:100%;font:inherit;font-size:17px;padding:13px 15px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+.cform textarea{min-height:84px;resize:vertical}
+.cform select{width:100%;font:inherit;font-size:17px;padding:13px 15px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+.cform select:focus,.cform input:focus,.cform textarea:focus{outline:2px solid var(--red);outline-offset:1px;border-color:transparent}
+.cform .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cform .ok{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mu);margin:4px 0 18px}
+.cform .ok input{margin-top:3px;accent-color:var(--red)}
+.cform .pill{width:100%;border:0;cursor:pointer;font-family:inherit;font-size:18px;padding:14px}
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
+.perks{display:grid;gap:12px;margin-top:30px;max-width:460px}
+.perks div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 20px}
+.perks b{display:block;font-size:17px;margin-bottom:2px}
+.perks span{color:var(--mu);font-size:15px}
+.wafab{position:fixed;right:16px;bottom:16px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 6px 22px rgba(0,0,0,.5)}
+.wafab svg{width:32px;height:32px;fill:#fff}
+.wafab:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.cta2 .pill{border:0;cursor:pointer;font-family:inherit;font-size:19px;padding:15px 30px;margin-top:6px}
+.cok{text-align:center}
+.cok h3{font-size:28px;font-weight:700;margin-bottom:8px}
+.cok p{color:var(--mu);margin-bottom:20px}
+@media(max-width:860px){.cons .wrap{grid-template-columns:1fr;gap:36px}.cons{padding:80px 0}}
+@media(max-width:480px){.cform .two{grid-template-columns:1fr}}
+</style>
+<section class="layer cons" id="venda" hidden>
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Venda, consigne ou troque</p>
+      <h2>Quanto vale o <em>seu carro?</em></h2>
+      <p class="lead">Conte sobre o seu carro e a gente te responde pelo WhatsApp com a avaliação.</p>
+      <div class="perks">
+        <div><b>Avaliação sem compromisso</b><span>Você envia os dados e recebe o retorno pelo WhatsApp.</span></div>
+        <div><b>Consignação</b><span>A gente anuncia e negocia o seu carro aqui na loja.</span></div>
+        <div><b>Troca</b><span>Quer outro carro? Fale com a gente sobre usar o seu na negociação.</span></div>
+      </div>
+    </div>
+    <div>
+      <form class="cform" id="vform" novalidate>
+        <h3>Dados do seu carro</h3>
+        <div class="f"><label for="v-obj">O que você quer fazer?</label>
+          <select id="v-obj" required><option value="Vender">Vender</option><option value="Consignar">Consignar</option><option value="Trocar">Trocar por outro</option></select></div>
+        <div class="f"><label for="v-carro">Marca e modelo</label><input id="v-carro" type="text" placeholder="Ex.: Chevrolet Onix 1.0 LT" required></div>
+        <div class="two">
+          <div class="f"><label for="v-ano">Ano</label><input id="v-ano" type="text" inputmode="numeric" maxlength="9" placeholder="Ex.: 2019"></div>
+          <div class="f"><label for="v-km">Km</label><input id="v-km" type="text" inputmode="numeric" maxlength="12" placeholder="Ex.: 58.000"></div>
+        </div>
+        <div class="f"><label for="v-nome">Seu nome</label><input id="v-nome" type="text" autocomplete="name" required></div>
+        <div class="f"><label for="v-whats">WhatsApp com DDD</label><input id="v-whats" type="tel" inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000" required></div>
+        <div class="f"><label for="v-obs">Algo importante sobre o carro? (opcional)</label><textarea id="v-obs" maxlength="400" placeholder="Ex.: único dono, revisões em dia, detalhes na lataria…"></textarea></div>
+        <div class="hp" aria-hidden="true"><label for="v-site">Não preencha</label><input id="v-site" type="text" tabindex="-1" autocomplete="off"></div>
+        <label class="ok"><input id="v-ok" type="checkbox" required><span>Concordo em receber contato da Bevilaqua pelo WhatsApp sobre a avaliação.</span></label>
+        <button class="pill" id="vsend" type="submit">Quero minha avaliação</button>
+      </form>
+      <div class="cok" id="vok" hidden>
+        <h3>Recebemos seus dados!</h3>
+        <p>Para agilizar, toque no botão e fale agora com a loja no WhatsApp.</p>
+        <a class="pill" id="v-wa" href="#venda">Falar no WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="layer clients" id="clientes" hidden>
+  <div class="wrap">
+    <p class="eyebrow">Clientes</p>
+    <h2>Quem já saiu dirigindo.</h2>
+    <p class="sub">O que dizem os clientes que compraram na Bevilaqua.</p>
+    <div class="depo" id="depo"></div>
+  </div>
+</section>
+
+<section class="layer cons" id="consorcio" hidden>
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Consórcio</p>
+      <h2>Não espere mais para realizar <em>seus sonhos.</em></h2>
+      <p class="lead">O veículo que você imagina pode estar mais perto do que parece. Responda umas perguntinhas e a gente te chama no WhatsApp.</p>
+    </div>
+    <div>
+      <div class="cok cta2">
+        <h3>Vamos começar?</h3>
+        <p>São só 4 perguntas rápidas, uma de cada vez. Sem compromisso.</p>
+        <button class="pill big" type="button" data-flow>Quero realizar meu sonho</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact{padding:96px 0;text-align:center}
+.contact h2{font-size:clamp(40px,7vw,80px);font-weight:700}
+.contact p.sub{font-size:clamp(19px,2.6vw,26px);color:var(--mu);margin:14px auto 26px;max-width:28ch;line-height:1.25}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:56px;text-align:left}
+.info div{background:var(--card);border-radius:22px;padding:22px 24px}
+.info dt{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);margin-bottom:6px}
+.info dd{font-size:19px}
+.todo{color:var(--acc)}
+</style>
+<section class="layer contact dark" id="contato" hidden>
+  <div class="wrap">
+    <h2>Bora conversar?</h2>
+    <p class="sub">Tire suas dúvidas e combine uma visita para ver o carro de perto.</p>
+    <a class="pill wa-geral" href="#contato">Chamar no WhatsApp</a>
+    <dl class="info">
+      <div><dt>WhatsApp</dt><dd><a class="wa-geral" href="#contato">(14) 99620-0203</a></dd></div>
+      <div><dt>Telefone</dt><dd><a href="tel:+5514996685642">(14) 99668-5642</a></dd></div>
+      <div><dt>Endereço</dt><dd>R. Paraná, 811, Centro<br>Ourinhos, SP, 19900-021<br><a href="https://maps.app.goo.gl/tQsAUzS7LXyb2Hze7" target="_blank" rel="noopener">Como chegar</a></dd></div>
+      <div><dt>Horário</dt><dd>Segunda a sexta, 9h às 18h<br>Sábado, 9h às 13h</dd></div>
+      <div><dt>E-mail</dt><dd><a href="mailto:bevilaquaveiculos@gmail.com">bevilaquaveiculos@gmail.com</a></dd></div>
+      <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/bevilaquaveiculos/" target="_blank" rel="noopener">@bevilaquaveiculos</a></dd></div>
+    </dl>
+  </div>
+</section>
+<style>
+.foot{background:var(--bg);border-top:1px solid var(--line);padding:36px 0 34px;text-align:center;color:var(--mu);font-size:13px;line-height:1.5;overflow:hidden}
+.fl{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;font-size:15px;color:var(--fg2)}
+.fl a:hover{color:var(--fg)}
+.foot .fine{margin-top:18px}
+.biglogo{display:block;width:min(680px,94%);height:auto;margin:40px auto 0}
+</style>
+<footer class="foot">
+  <div class="wrap">
+    <nav class="fl" aria-label="Rodapé"><a href="#inicio">Início</a><a href="#estoque">Carros</a><a href="#venda">Venda seu carro</a><a href="#analise">Análise</a><a href="#clientes">Clientes</a><a href="#consorcio">Consórcio</a><a href="#contato">Contato</a><a href="https://www.instagram.com/bevilaquaveiculos/" target="_blank" rel="noopener">Instagram</a></nav>
+    <p class="fine">© Bevilaqua Veículos · CNPJ 33.469.301/0001-18. Valores e condições sujeitos a confirmação pelo WhatsApp.</p>
+  </div>
+</footer>
+
+<a class="wafab wa-geral" href="#contato" aria-label="Chamar no WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.04 3C9.4 3 4 8.4 4 15.04c0 2.12.55 4.19 1.6 6.01L4 29l8.1-1.57a12 12 0 0 0 3.94.66C22.68 28.1 28 22.7 28 16.06 28 9.4 22.68 3 16.04 3zm0 22.1c-1.2 0-2.38-.3-3.42-.87l-.5-.28-4.8.93.98-4.67-.3-.52a9.1 9.1 0 0 1-1.4-4.85c0-5.02 4.1-9.1 9.14-9.1s9.12 4.08 9.12 9.1c0 5.02-4.1 9.26-9.12 9.26zm5-6.8c-.27-.14-1.62-.8-1.87-.89-.25-.09-.43-.14-.61.14-.18.27-.7.89-.86 1.07-.16.18-.32.2-.6.07-.27-.14-1.15-.42-2.2-1.35-.8-.72-1.35-1.6-1.5-1.87-.16-.27-.02-.42.12-.55.12-.12.27-.32.4-.48.14-.16.18-.27.27-.45.09-.18.05-.34-.02-.48-.07-.14-.61-1.47-.84-2.01-.22-.53-.44-.46-.61-.47h-.52c-.18 0-.48.07-.73.34-.25.27-.95.93-.95 2.27 0 1.34.98 2.64 1.11 2.82.14.18 1.92 2.93 4.66 4.1.65.28 1.16.45 1.56.58.65.2 1.25.18 1.72.11.52-.08 1.62-.66 1.85-1.3.23-.64.23-1.19.16-1.3-.07-.11-.25-.18-.52-.32z"/></svg></a>
+
+<style>
+dialog.cflow{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border:0;padding:0;margin:0;color:var(--fg);background:radial-gradient(ellipse at 80% 0%,rgba(229,23,63,.22),transparent 55%),var(--bg);overflow:auto}
+dialog.cflow::backdrop{background:var(--bg)}
+.cx{position:fixed;top:14px;right:14px;width:42px;height:42px;border-radius:50%;border:0;background:var(--line);color:var(--fg);font-size:17px;cursor:pointer;z-index:3}
+.cx:hover{background:var(--line2)}
+.cbox{max-width:620px;margin:0 auto;padding:84px 22px 60px;min-height:100%;display:flex;flex-direction:column;justify-content:center}
+.cin{animation:cin .3s ease}
+@keyframes cin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.cdone{text-align:center}
+.cdone h2{font-size:clamp(34px,6vw,56px);font-weight:700}
+.cdone .eyebrow{font-size:19px;font-weight:600;color:var(--acc);margin-bottom:8px}
+.cdone .lead{font-size:clamp(18px,2.4vw,22px);color:var(--mu);margin:16px auto 28px;max-width:32ch;line-height:1.3}
+.cdone .acts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.cdone .pill{border:0;cursor:pointer;font-family:inherit;font-size:19px;padding:15px 30px}
+</style>
+<dialog class="cflow" id="cflow" aria-label="Formulário de consórcio">
+  <button class="cx" id="cx" type="button" aria-label="Fechar">✕</button>
+  <div class="cbox">
+    <div id="cstep">
+      <div class="qtop"><button class="qback" id="cback" type="button">‹ Voltar</button><span id="ccount"></span></div>
+      <div class="qbar"><i id="cfill"></i></div>
+      <h3 id="cq"></h3>
+      <div class="qopts" id="copts"></div>
+      <form class="qform" id="cform2" hidden novalidate>
+        <div><label for="c2-nome">Seu nome</label><input id="c2-nome" type="text" autocomplete="name" required></div>
+        <div><label for="c2-whats">WhatsApp com DDD</label><input id="c2-whats" type="tel" inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000" required></div>
+        <input id="c2-site" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+        <label class="ok"><input id="c2-ok" type="checkbox" required><span>Concordo em receber contato da Bevilaqua pelo WhatsApp sobre consórcio de veículos.</span></label>
+        <button class="pill" id="c2-send" type="submit">Enviar</button>
+      </form>
+    </div>
+    <div class="cdone" id="cdone" hidden>
+      <p class="eyebrow">Consórcio</p>
+      <h2>Obrigado, <span id="cname"></span>!</h2>
+      <p class="lead">Recebemos o seu pedido. Para agilizar, toque no botão e fale agora com a loja no WhatsApp.</p>
+      <div class="acts"><a class="pill" id="c2-wa" href="#consorcio" target="_blank" rel="noopener">Falar no WhatsApp</a><button class="pill ghost" id="cclose2" type="button">Fechar</button></div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+// Número do WhatsApp (o mesmo dos botões do site antigo): 55 + DDD + número
+const WA_NUMBER = "5514996200203";
+const wa = t => "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(t);
+const link = (a, t) => { a.href = wa(t); a.target = "_blank"; a.rel = "noopener"; };
+
+/* Rastreamento de anúncios (opcional): preencha UM dos dois.
+   META_PIXEL_ID: id do Pixel da Meta (só números).  GTM_ID: contêiner do Google Tag Manager (GTM-XXXXXXX).
+   Se usar o GTM para disparar o Pixel, deixe o META_PIXEL_ID vazio para não contar em dobro. */
+const META_PIXEL_ID = "";
+const GTM_ID = "";
+window.dataLayer = window.dataLayer || [];
+if (META_PIXEL_ID) {
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
+  fbq("init", META_PIXEL_ID); fbq("track", "PageView");
+}
+if (GTM_ID) {
+  dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+  const g = document.createElement("script"); g.async = true; g.src = "https://www.googletagmanager.com/gtm.js?id=" + encodeURIComponent(GTM_ID); document.head.appendChild(g);
+}
+function track(name, data) {
+  try { dataLayer.push(Object.assign({ event: name }, data || {})); if (window.fbq) fbq("track", name, data || {}); } catch (_) {}
+}
+// Toda vez que alguém toca num botão de WhatsApp, conta como contato
+document.addEventListener("click", e => {
+  const a = e.target.closest && e.target.closest("a[href^='https://wa.me']");
+  if (a) track("Contact", { canal: "whatsapp" });
+});
+
+
+/* Janelas (detalhes do carro e formulário de consórcio): o botão voltar do celular fecha a janela, sem sair do site */
+let dlgOpen = null;
+const dlgSeen = new WeakSet();
+function openDlg(d) {
+  if (!d.showModal || d.open) return;
+  if (!dlgSeen.has(d)) {
+    dlgSeen.add(d);
+    d.addEventListener("close", () => {
+      document.documentElement.classList.remove("lock");
+      if (dlgOpen === d) { dlgOpen = null; if (history.state && history.state.dlg === d.id) history.back(); }
+    });
+  }
+  history.pushState({ dlg: d.id }, "");
+  dlgOpen = d;
+  d.showModal();
+  document.documentElement.classList.add("lock");
+}
+addEventListener("popstate", () => { if (dlgOpen) { const d = dlgOpen; dlgOpen = null; d.close(); } });
+
+/* Envio dos formulários para o Supabase (a chave pública só consegue inserir) */
+const SUPABASE_URL = "https://fqkzwbpjphudutbyrgby.supabase.co";
+const SUPABASE_KEY = "sb_publishable_Y1Wayt4hV8ZUDf7nG1sXUw_lZ2zb5Fc"; // chave pública (publishable), pode ficar no site
+async function sbInsert(table, row) {
+  try {
+    const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 6000);
+    await fetch(SUPABASE_URL + "/rest/v1/" + table, {
+      method: "POST", signal: ctl.signal,
+      headers: { "Content-Type": "application/json", apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY, Prefer: "return=minimal" },
+      body: JSON.stringify(row)
+    });
+    clearTimeout(to);
+  } catch (_) {}
+}
+
+
+document.querySelectorAll(".wa-geral").forEach(a => link(a, "Olá! Vim pelo site da Bevilaqua Veículos e queria mais informações."));
+document.querySelectorAll(".item").forEach(sec => {
+  sec.querySelectorAll(".wa-car").forEach(a => link(a, "Olá! Tenho interesse no " + sec.dataset.name + ". Ainda está disponível?"));
+});
+
+/* Visualizador 360: lê as fotos em img/<slug>/01.jpg ... NN.jpg.
+   Sem as fotos, mostra a foto única e o aviso "em breve". */
+function initSpin(box) {
+  const slug = box.dataset.slug, n = +box.dataset.frames || 36;
+  const dir = +(box.dataset.dir || 1);
+  const cv = box.querySelector("canvas"), ctx = cv.getContext("2d");
+  const dial = box.parentElement.querySelector(".dial");
+  const range = dial.querySelector("input");
+  const reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const url = i => "img/" + slug + "/" + String(i + 1).padStart(2, "0") + ".jpg";
+  const frames = new Array(n);
+  let pos = 0, cur = -1, vel = 0, drag = false, lastX = 0, lastT = 0, raf = 0, auto = false;
+
+  function draw(i) { const f = frames[i]; if (f && f.complete && f.naturalWidth) ctx.drawImage(f, 0, 0, cv.width, cv.height); }
+  function show(p) {
+    pos = ((p % n) + n) % n;
+    const i = Math.round(pos) % n;
+    if (i !== cur) { cur = i; draw(i); range.value = i; }
+  }
+  function stopAll() { auto = false; cancelAnimationFrame(raf); }
+  function inertia() {
+    if (drag || Math.abs(vel) < 0.002) return;
+    show(pos + vel * 16); vel *= 0.94; raf = requestAnimationFrame(inertia);
+  }
+  function autoSpin(start) {
+    auto = true; let last = performance.now();
+    const step = t => {
+      if (!auto) return;
+      show(pos + (t - last) * 0.012); last = t;
+      raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+  }
+  function setup(first) {
+    const w = Math.min(first.naturalWidth, 1400), h = Math.round(w * first.naturalHeight / first.naturalWidth);
+    cv.width = w; cv.height = h; box.style.aspectRatio = first.naturalWidth + "/" + first.naturalHeight;
+    box.classList.add("ready"); dial.classList.add("show");
+    show(0);
+    if (!reduce) { setTimeout(() => { if (!drag && !box.classList.contains("moved")) { autoSpin(n); setTimeout(stopAll, 2600); } }, 400); }
+  }
+  function load() {
+    let done = 0, ok = false;
+    for (let i = 0; i < n; i++) {
+      const im = new Image(); frames[i] = im;
+      im.onload = () => { done++; if (i === 0) { ok = true; } if (done === n && ok) setup(frames[0]); };
+      im.onerror = () => { if (i === 0) box.classList.remove("ready"); };
+      im.src = url(i);
+    }
+  }
+  // só tenta carregar quando a seção chega perto da tela
+  const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { io.disconnect(); load(); } }, { rootMargin: "400px" });
+  io.observe(box);
+
+  box.addEventListener("pointerdown", e => {
+    if (!box.classList.contains("ready")) return;
+    drag = true; stopAll(); vel = 0; lastX = e.clientX; lastT = performance.now();
+    box.setPointerCapture(e.pointerId); box.classList.add("grab", "moved");
+  });
+  box.addEventListener("pointermove", e => {
+    if (!drag) return;
+    const dx = e.clientX - lastX, t = performance.now(), dt = Math.max(1, t - lastT);
+    const ppf = box.clientWidth / n; // largura toda do carro = uma volta
+    const df = dir * dx / ppf;
+    show(pos - df); vel = -df / dt; lastX = e.clientX; lastT = t;
+  });
+  const end = () => { if (!drag) return; drag = false; box.classList.remove("grab"); raf = requestAnimationFrame(inertia); };
+  box.addEventListener("pointerup", end);
+  box.addEventListener("pointercancel", end);
+  box.addEventListener("keydown", e => {
+    if (!box.classList.contains("ready")) return;
+    if (e.key === "ArrowLeft") { e.preventDefault(); stopAll(); show(pos - dir); box.classList.add("moved"); }
+    if (e.key === "ArrowRight") { e.preventDefault(); stopAll(); show(pos + dir); box.classList.add("moved"); }
+  });
+  range.addEventListener("input", () => { stopAll(); box.classList.add("moved"); show(+range.value); });
+}
+document.querySelectorAll(".spin").forEach(initSpin);
+
+/* Busca */
+(function () {
+  const cars = [...document.querySelectorAll(".item")];
+  const norm = t => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  cars.forEach(c => { c._idx = norm(c.dataset.name + " " + c.dataset.brand + " " + (c.dataset.auto === "1" ? "automatico" : "") + " " + ((c.querySelector(".bento")||{}).textContent||"") + " " + c.querySelector(".eyebrow").textContent); });
+  const q = document.getElementById("q"), clear = document.getElementById("clear");
+  const count = document.getElementById("count"), empty = document.getElementById("empty");
+  function apply() {
+    const t = norm(q.value.trim()); let n = 0;
+    cars.forEach(c => { const ok = !t || c._idx.includes(t); c.hidden = !ok; if (ok) n++; });
+    const gh = document.getElementById("grp-cons");
+    gh.hidden = !cars.some(c => c.closest("#list-cons") && !c.hidden);
+    count.textContent = n === 1 ? "1 carro encontrado" : n + " carros encontrados";
+    empty.hidden = n !== 0; clear.hidden = !t;
+  }
+  q.addEventListener("input", apply);
+  const reset = () => { q.value = ""; apply(); };
+  clear.addEventListener("click", reset);
+  document.getElementById("reset2").addEventListener("click", reset);
+  apply();
+})();
+
+/* Detalhes (fotos + itens) em janela */
+document.querySelectorAll("[data-open]").forEach(b => b.addEventListener("click", () => {
+  const d = document.getElementById(b.dataset.open);
+  openDlg(d);
+  track("ViewContent", { content_name: (b.closest(".item") || {}).dataset ? b.closest(".item").dataset.name : "" });
+}));
+document.querySelectorAll("dialog.det").forEach(d => {
+  d.addEventListener("close", () => document.documentElement.classList.remove("lock"));
+  d.querySelector(".x").addEventListener("click", () => d.close());
+  d.addEventListener("click", e => { const r = d.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close(); });
+});
+
+/* Depoimentos: copie e cole um bloco por cliente (foto é opcional) */
+const DEPOIMENTOS = [
+  // { nome: "Nome do cliente", carro: "Polo 2024", texto: "Escreva aqui o depoimento.", foto: "img/clientes/nome.jpg" },
+];
+(function () {
+  const el = document.getElementById("depo");
+  if (!DEPOIMENTOS.length) {
+    for (let i = 0; i < 3; i++) el.insertAdjacentHTML("beforeend", '<article class="slot"><p>Espaço para depoimento de cliente</p></article>');
+    return;
+  }
+  DEPOIMENTOS.forEach(d => {
+    const a = document.createElement("article");
+    const q = document.createElement("blockquote"); q.textContent = d.texto;
+    const w = document.createElement("div"); w.className = "who";
+    if (d.foto) { const im = document.createElement("img"); im.src = d.foto; im.alt = d.nome; im.loading = "lazy"; w.append(im); }
+    const t = document.createElement("div"); const b = document.createElement("b"); b.textContent = d.nome; const sp = document.createElement("span"); sp.textContent = d.carro || "";
+    t.append(b, sp); w.append(t); a.append(q, w); el.append(a);
+  });
+})();
+
+/* Venda seu carro: salva a avaliação e leva pro WhatsApp */
+(function () {
+  const f = document.getElementById("vform"), ok = document.getElementById("vok");
+  const v = id => document.getElementById(id).value.trim();
+  f.addEventListener("submit", async e => {
+    e.preventDefault();
+    if (!f.reportValidity()) return;
+    const b = document.getElementById("vsend"); b.disabled = true; b.textContent = "Enviando...";
+    if (!v("v-site")) await sbInsert("avaliacoes_bevilaqua", { nome: v("v-nome"), whatsapp: v("v-whats"), objetivo: v("v-obj"), carro: v("v-carro"), ano: v("v-ano") || null, km: v("v-km") || null, obs: v("v-obs") || null, origem: "Site, aba Venda seu carro" });
+    track("Lead", { origem: "venda_seu_carro" });
+    let m = "Olá! Quero " + v("v-obj").toLowerCase() + " o meu carro.\n\nCarro: " + v("v-carro");
+    if (v("v-ano")) m += "\nAno: " + v("v-ano");
+    if (v("v-km")) m += "\nKm: " + v("v-km");
+    if (v("v-obs")) m += "\nObservações: " + v("v-obs");
+    m += "\n\nNome: " + v("v-nome") + "\nWhatsApp: " + v("v-whats");
+    const a = document.getElementById("v-wa"); a.href = wa(m); a.target = "_blank"; a.rel = "noopener";
+    b.disabled = false; b.textContent = "Quero minha avaliação";
+    f.hidden = true; ok.hidden = false;
+  });
+})();
+
+/* Aba de análise: leva ao Mercado Livre (independente do quiz) */
+const ML_URL = "https://carros.mercadolivre.com.br/"; // troque pelo link da loja ou do anúncio no Mercado Livre
+let cd = null;
+function analysisCountdown(on) {
+  clearInterval(cd);
+  const box = document.getElementById("an-auto"), t = document.getElementById("an-time");
+  document.getElementById("an-go").href = ML_URL;
+  box.hidden = true;
+  if (!on || window.top !== window) return; // dentro de moldura (pré-visualização) só o botão funciona
+  let n = 6; t.textContent = n; box.hidden = false;
+  cd = setInterval(() => { n--; t.textContent = n; if (n <= 0) { clearInterval(cd); location.href = ML_URL; } }, 1000);
+}
+document.getElementById("an-cancel").addEventListener("click", () => { clearInterval(cd); document.getElementById("an-auto").hidden = true; });
+
+/* Consórcio: formulário interativo, uma pergunta por vez */
+(function () {
+  const Q = [
+    { f: "tipo", k: "Veículo desejado", q: "Que tipo de veículo você quer conquistar?", o: ["Carro", "Moto", "Picape ou utilitário", "Ainda não sei"] },
+    { f: "credito", k: "Crédito desejado", q: "Qual valor de crédito você precisa?", o: ["Até R$ 30 mil", "De R$ 30 a 60 mil", "De R$ 60 a 100 mil", "De R$ 100 a 150 mil", "Acima de R$ 150 mil"] },
+    { f: "parcela", k: "Parcela que cabe no mês", q: "Qual parcela cabe no seu mês?", o: ["Até R$ 500", "De R$ 500 a 800", "De R$ 800 a 1.200", "De R$ 1.200 a 2.000", "Acima de R$ 2.000"] },
+    { f: "prazo", k: "Para quando", q: "Para quando você quer realizar esse sonho?", o: ["O quanto antes", "Em até 1 ano", "Entre 1 e 2 anos", "Ainda estou pesquisando"] }
+  ];
+  const $ = id => document.getElementById(id);
+  const dlg = $("cflow"), step = $("cstep"), done = $("cdone"), opts = $("copts"), form = $("cform2");
+  let ans = {}, i = 0;
+  const anim = el => { el.classList.remove("cin"); void el.offsetWidth; el.classList.add("cin"); };
+  function render() {
+    done.hidden = true; step.hidden = false;
+    const total = Q.length + 1;
+    $("ccount").textContent = "Pergunta " + (i + 1) + " de " + total;
+    $("cfill").style.width = ((i + 1) / total * 100) + "%";
+    if (i < Q.length) {
+      form.hidden = true; opts.hidden = false; $("cq").textContent = Q[i].q; opts.innerHTML = "";
+      Q[i].o.forEach(o => {
+        const b = document.createElement("button"); b.type = "button"; b.className = "qopt"; b.textContent = o;
+        if (ans[Q[i].f] === o) b.classList.add("on");
+        b.addEventListener("click", () => { ans[Q[i].f] = o; i++; render(); });
+        opts.append(b);
+      });
+    } else { opts.hidden = true; form.hidden = false; $("cq").textContent = "Para finalizar, como podemos te chamar?"; }
+    anim(step.querySelector("h3")); anim(i < Q.length ? opts : form);
+  }
+  function openFlow() {
+    ans = {}; i = 0; form.reset(); render();
+    openDlg(dlg);
+    track("consorcio_inicio");
+  }
+  document.querySelectorAll("[data-flow]").forEach(b => b.addEventListener("click", openFlow));
+  $("cback").addEventListener("click", () => { if (i > 0) { i--; render(); } else dlg.close(); });
+  $("cx").addEventListener("click", () => dlg.close());
+  $("cclose2").addEventListener("click", () => dlg.close());
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    const nome = $("c2-nome").value.trim(), whats = $("c2-whats").value.trim();
+    const btn = $("c2-send"); btn.disabled = true; btn.textContent = "Enviando...";
+    if (!$("c2-site").value) await sbInsert("consorcio_bevilaqua", { nome, whatsapp: whats, tipo: ans.tipo || null, credito: ans.credito || null, parcela: ans.parcela || null, prazo: ans.prazo || null, origem: "Site, formulário de consórcio" });
+    track("Lead", { origem: "consorcio" });
+    let m = "Olá! Quero saber mais sobre consórcio de veículos.\n\nNome: " + nome + "\nWhatsApp: " + whats;
+    Q.forEach(x => { m += "\n" + x.k + ": " + (ans[x.f] || "-"); });
+    const a = $("c2-wa"); a.href = wa(m);
+    $("cname").textContent = nome.split(" ")[0];
+    btn.disabled = false; btn.textContent = "Enviar";
+    step.hidden = true; done.hidden = false; anim(done);
+  });
+})();
+
+/* Carros em grade: tocar no carro abre a janela de detalhes */
+document.querySelectorAll(".item").forEach(it => {
+  const d = it.querySelector("dialog"); if (!d) return;
+  it.tabIndex = 0; it.setAttribute("role", "button"); it.setAttribute("aria-label", it.dataset.name + ". Ver detalhes");
+  const open = () => { openDlg(d); track("ViewContent", { content_name: it.dataset.name }); };
+  it.addEventListener("click", e => { if (e.target.closest("dialog")) return; open(); });
+  it.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target === it) { e.preventDefault(); open(); } });
+});
+
+/* Efeitos: aparece ao rolar + barra de progresso */
+(function () {
+  const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const bar = document.getElementById("progress");
+  function prog() {
+    const h = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = "scaleX(" + (h > 0 ? Math.min(1, scrollY / h) : 0) + ")";
+  }
+  addEventListener("scroll", prog, { passive: true }); addEventListener("resize", prog); prog();
+  if (reduce || !("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver((es) => {
+    es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { threshold: 0.08, rootMargin: "0px 0px -6% 0px" });
+  const SEL = ".layer .wrap > *, .layer .item, .layer .hstats > div, .layer .perks > div, .layer .depo > *, .layer .find > *, .layer .cta > *, .foot .wrap > *";
+  document.querySelectorAll(SEL).forEach((el, i) => {
+    if (el.closest("dialog")) return;
+    el.classList.add("rv");
+    el.style.setProperty("--d", ((i % 4) * 0.07) + "s");
+    io.observe(el);
+  });
+  addEventListener("hashchange", () => setTimeout(prog, 50));
+})();
+
+/* Tema claro/escuro (lembra a escolha neste aparelho) */
+(function () {
+  const root = document.documentElement, btn = document.getElementById("themebtn");
+  const meta = document.querySelector('meta[name="theme-color"]');
+  function apply(t) {
+    root.dataset.theme = t;
+    btn.setAttribute("aria-label", t === "light" ? "Mudar para o tema escuro" : "Mudar para o tema claro");
+    if (meta) meta.setAttribute("content", t === "light" ? "#ffffff" : "#000000");
+  }
+  apply(root.dataset.theme === "light" ? "light" : "dark");
+  btn.addEventListener("click", () => {
+    const t = root.dataset.theme === "light" ? "dark" : "light";
+    apply(t);
+    try { localStorage.setItem("bq-theme", t); } catch (_) {}
+    track("tema", { tema: t });
+  });
+})();
+
+/* Mini menu */
+(function () {
+  const btn = document.getElementById("menubtn"), panel = document.getElementById("menupanel");
+  const set = on => { panel.hidden = !on; btn.setAttribute("aria-expanded", on); };
+  btn.addEventListener("click", e => { e.stopPropagation(); set(panel.hidden); });
+  panel.addEventListener("click", e => { if (e.target.closest("a")) set(false); });
+  document.addEventListener("click", e => { if (!panel.hidden && !e.target.closest("#menupanel")) set(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") set(false); });
+  addEventListener("hashchange", () => set(false));
+})();
+
+/* Abas (camadas): uma por vez, pelo # da URL */
+(function () {
+  const layers = [...document.querySelectorAll(".layer")];
+  function route() {
+    let id = (location.hash || "#inicio").slice(1);
+    if (!layers.some(l => l.id === id)) id = "inicio";
+    layers.forEach(l => { l.hidden = l.id !== id; });
+    document.querySelectorAll(".gnav a[data-tab]").forEach(a => {
+      if (a.dataset.tab === id) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    });
+    window.scrollTo({ top: 0, behavior: "auto" });
+    analysisCountdown(id === "analise");
+    track("tab_view", { aba: id });
+  }
+  addEventListener("hashchange", route);
+  route();
+})();
+</script>
+</body>
+</html>

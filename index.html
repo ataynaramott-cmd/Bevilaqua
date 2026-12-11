@@ -768,10 +768,10 @@ button.pill{border:0;cursor:pointer;font-family:inherit}
   <div class="wrap">
     <div>
       <p class="eyebrow">Venda, consigne ou troque</p>
-      <h2>Quanto vale o <em>seu carro?</em></h2>
-      <p class="lead">Conte sobre o seu carro e a gente te responde pelo WhatsApp com a avaliação.</p>
+      <h2>Quer vender, consignar ou <em>trocar seu carro?</em></h2>
+      <p class="lead">Preencha os dados do seu carro e fale com a nossa equipe.</p>
       <div class="perks">
-        <div><b>Avaliação sem compromisso</b><span>Você envia os dados e recebe o retorno pelo WhatsApp.</span></div>
+        <div><b>Venda</b><span>Quer vender o seu carro? Mande os dados e fale com a gente.</span></div>
         <div><b>Consignação</b><span>A gente anuncia e negocia o seu carro aqui na loja.</span></div>
         <div><b>Troca</b><span>Quer outro carro? Fale com a gente sobre usar o seu na negociação.</span></div>
       </div>
@@ -790,8 +790,8 @@ button.pill{border:0;cursor:pointer;font-family:inherit}
         <div class="f"><label for="v-whats">WhatsApp com DDD</label><input id="v-whats" type="tel" inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000" required></div>
         <div class="f"><label for="v-obs">Algo importante sobre o carro? (opcional)</label><textarea id="v-obs" maxlength="400" placeholder="Ex.: único dono, revisões em dia, detalhes na lataria…"></textarea></div>
         <div class="hp" aria-hidden="true"><label for="v-site">Não preencha</label><input id="v-site" type="text" tabindex="-1" autocomplete="off"></div>
-        <label class="ok"><input id="v-ok" type="checkbox" required><span>Concordo em receber contato da Bevilaqua pelo WhatsApp sobre a avaliação.</span></label>
-        <button class="pill" id="vsend" type="submit">Quero minha avaliação</button>
+        <label class="ok"><input id="v-ok" type="checkbox" required><span>Concordo em ser contatado pela Bevilaqua sobre o meu carro.</span></label>
+        <button class="pill" id="vsend" type="submit">Enviar dados do carro</button>
       </form>
       <div class="cok" id="vok" hidden>
         <h3>Recebemos seus dados!</h3>
@@ -1110,7 +1110,7 @@ const DEPOIMENTOS = [
   });
 })();
 
-/* Venda seu carro: salva a avaliação e leva pro WhatsApp */
+/* Venda seu carro: salva os dados e leva pro WhatsApp */
 (function () {
   const f = document.getElementById("vform"), ok = document.getElementById("vok");
   const v = id => document.getElementById(id).value.trim();
@@ -1126,7 +1126,7 @@ const DEPOIMENTOS = [
     if (v("v-obs")) m += "\nObservações: " + v("v-obs");
     m += "\n\nNome: " + v("v-nome") + "\nWhatsApp: " + v("v-whats");
     const a = document.getElementById("v-wa"); a.href = wa(m); a.target = "_blank"; a.rel = "noopener";
-    b.disabled = false; b.textContent = "Quero minha avaliação";
+    b.disabled = false; b.textContent = "Enviar dados do carro";
     f.hidden = true; ok.hidden = false;
   });
 })();

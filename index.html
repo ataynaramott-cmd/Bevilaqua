@@ -1018,12 +1018,12 @@ button.pill{border:0;cursor:pointer;font-family:inherit}
     <div>
       <p class="eyebrow">Consórcio</p>
       <h2>Não espere mais para realizar <em>seus sonhos.</em></h2>
-      <p class="lead">O veículo que você imagina pode estar mais perto do que parece. Responda umas perguntinhas e a gente te chama no WhatsApp.</p>
+      <p class="lead">O veículo, o imóvel ou o investimento que você imagina pode estar mais perto do que parece. Responda umas perguntinhas e a gente te chama no WhatsApp.</p>
     </div>
     <div>
       <div class="cok cta2">
         <h3>Vamos começar?</h3>
-        <p>São só 4 perguntas rápidas, uma de cada vez. Sem compromisso.</p>
+        <p>São só 5 perguntas rápidas, uma de cada vez. Sem compromisso.</p>
         <button class="pill big" type="button" data-flow>Quero realizar meu sonho</button>
       </div>
     </div>
@@ -1099,7 +1099,7 @@ dialog.cflow::backdrop{background:var(--bg)}
         <div><label for="c2-nome">Seu nome</label><input id="c2-nome" type="text" autocomplete="name" required></div>
         <div><label for="c2-whats">WhatsApp com DDD</label><input id="c2-whats" type="tel" inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000" required></div>
         <input id="c2-site" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-        <label class="ok"><input id="c2-ok" type="checkbox" required><span>Concordo em receber contato da Bevilaqua pelo WhatsApp sobre consórcio de veículos.</span></label>
+        <label class="ok"><input id="c2-ok" type="checkbox" required><span>Concordo em receber contato da Bevilaqua pelo WhatsApp sobre consórcio.</span></label>
         <button class="pill" id="c2-send" type="submit">Enviar</button>
       </form>
     </div>
@@ -1165,7 +1165,7 @@ addEventListener("popstate", () => { if (dlgOpen) { const d = dlgOpen; dlgOpen =
 const SUPABASE_URL = "https://fqkzwbpjphudutbyrgby.supabase.co";
 const SUPABASE_KEY = "sb_publishable_Y1Wayt4hV8ZUDf7nG1sXUw_lZ2zb5Fc"; // chave pública (publishable), pode ficar no site
 const LEAD_EMAIL = "bevilaquaveiculos@gmail.com";
-const LEAD_TITLES = { avaliacoes_bevilaqua: "Novo lead: Venda, consignação ou troca", consorcio_bevilaqua: "Novo lead: Consórcio de veículos" };
+const LEAD_TITLES = { avaliacoes_bevilaqua: "Novo lead: Venda, consignação ou troca", consorcio_bevilaqua: "Novo lead: Consórcio" };
 const LEAD_LABELS = { nome: "Nome", whatsapp: "WhatsApp", objetivo: "O que quer fazer", carro: "Carro", ano: "Ano", km: "Km", obs: "Observações", tipo: "Veículo desejado", credito: "Crédito", parcela: "Parcela", prazo: "Prazo", origem: "Origem" };
 async function post(url, opts) {
   const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 7000);
@@ -1392,21 +1392,33 @@ const DEPOIMENTOS = [
 
 /* Consórcio: formulário interativo, uma pergunta por vez */
 (function () {
-  const Q = [
-    { f: "tipo", k: "Veículo desejado", q: "Que tipo de veículo você quer conquistar?", o: ["Carro", "Moto", "Picape ou utilitário", "Ainda não sei"] },
-    { f: "credito", k: "Crédito desejado", q: "Qual valor de crédito você precisa?", o: ["Até R$ 30 mil", "De R$ 30 a 60 mil", "De R$ 60 a 100 mil", "De R$ 100 a 150 mil", "Acima de R$ 150 mil"] },
-    { f: "parcela", k: "Parcela que cabe no mês", q: "Qual parcela cabe no seu mês?", o: ["Até R$ 500", "De R$ 500 a 800", "De R$ 800 a 1.200", "De R$ 1.200 a 2.000", "Acima de R$ 2.000"] },
-    { f: "prazo", k: "Para quando", q: "Para quando você quer realizar esse sonho?", o: ["O quanto antes", "Em até 1 ano", "Entre 1 e 2 anos", "Ainda estou pesquisando"] }
-  ];
+  const QCAT = { f: "categoria", k: "Consórcio de", q: "Que tipo de consórcio você quer fazer?", o: ["Veículo", "Imóvel", "Investimento"] };
+  const FAIXAS = {
+    leve: { credito: ["Até R$ 30 mil", "De R$ 30 a 60 mil", "De R$ 60 a 100 mil", "De R$ 100 a 150 mil", "Acima de R$ 150 mil"], parcela: ["Até R$ 500", "De R$ 500 a 800", "De R$ 800 a 1.200", "De R$ 1.200 a 2.000", "Acima de R$ 2.000"] },
+    alto: { credito: ["Até R$ 100 mil", "De R$ 100 a 200 mil", "De R$ 200 a 400 mil", "De R$ 400 a 700 mil", "Acima de R$ 700 mil"], parcela: ["Até R$ 800", "De R$ 800 a 1.500", "De R$ 1.500 a 2.500", "De R$ 2.500 a 4.000", "Acima de R$ 4.000"] }
+  };
+  function getQ() {
+    const c = ans.categoria || "Veículo", f = c === "Veículo" ? FAIXAS.leve : FAIXAS.alto;
+    const tipo = c === "Imóvel"
+      ? { f: "tipo", k: "Imóvel desejado", q: "Que tipo de imóvel você quer conquistar?", o: ["Casa", "Apartamento", "Terreno", "Imóvel comercial", "Ainda não sei"] }
+      : c === "Investimento"
+      ? { f: "tipo", k: "Objetivo do investimento", q: "Qual é o seu objetivo com o investimento?", o: ["Montar patrimônio", "Renda com aluguel", "Comprar e revender", "Ainda não sei"] }
+      : { f: "tipo", k: "Veículo desejado", q: "Que tipo de veículo você quer conquistar?", o: ["Carro", "Moto", "Picape ou utilitário", "Ainda não sei"] };
+    return [QCAT, tipo,
+      { f: "credito", k: "Crédito desejado", q: "Qual valor de crédito você precisa?", o: f.credito },
+      { f: "parcela", k: "Parcela que cabe no mês", q: "Qual parcela cabe no seu mês?", o: f.parcela },
+      { f: "prazo", k: "Para quando", q: "Para quando você quer realizar esse sonho?", o: ["O quanto antes", "Em até 1 ano", "Entre 1 e 2 anos", "Ainda estou pesquisando"] }];
+  }
+  const tipoLead = () => ans.categoria ? ans.categoria + (ans.tipo ? ": " + ans.tipo : "") : ans.tipo;
   const $ = id => document.getElementById(id);
   const dlg = $("cflow"), step = $("cstep"), done = $("cdone"), opts = $("copts"), form = $("cform2");
   let ans = {}, i = 0;
-  const part = partialLead("consorcio_bevilaqua", () => $("c2-site").value ? {} : ({ nome: $("c2-nome").value.trim(), whatsapp: $("c2-whats").value.trim(), tipo: ans.tipo, credito: ans.credito, parcela: ans.parcela, prazo: ans.prazo, origem: "Site, formulário de consórcio (parcial)" }), ["origem"]);
+  const part = partialLead("consorcio_bevilaqua", () => $("c2-site").value ? {} : ({ nome: $("c2-nome").value.trim(), whatsapp: $("c2-whats").value.trim(), tipo: tipoLead(), credito: ans.credito, parcela: ans.parcela, prazo: ans.prazo, origem: "Site, formulário de consórcio (parcial)" }), ["origem"]);
   form.addEventListener("input", () => part.touch());
   const anim = el => { el.classList.remove("cin"); void el.offsetWidth; el.classList.add("cin"); };
   function render() {
     done.hidden = true; step.hidden = false;
-    const total = Q.length + 1;
+    const Q = getQ(), total = Q.length + 1;
     $("ccount").textContent = "Pergunta " + (i + 1) + " de " + total;
     $("cfill").style.width = ((i + 1) / total * 100) + "%";
     if (i < Q.length) {
@@ -1414,7 +1426,7 @@ const DEPOIMENTOS = [
       Q[i].o.forEach(o => {
         const b = document.createElement("button"); b.type = "button"; b.className = "qopt"; b.textContent = o;
         if (ans[Q[i].f] === o) b.classList.add("on");
-        b.addEventListener("click", () => { ans[Q[i].f] = o; i++; render(); part.touch(); });
+        b.addEventListener("click", () => { if (Q[i].f === "categoria" && ans.categoria !== o) { ans = {}; } ans[Q[i].f] = o; i++; render(); part.touch(); });
         opts.append(b);
       });
     } else { opts.hidden = true; form.hidden = false; $("cq").textContent = "Para finalizar, como podemos te chamar?"; }
@@ -1436,10 +1448,10 @@ const DEPOIMENTOS = [
     const nome = $("c2-nome").value.trim(), whats = $("c2-whats").value.trim();
     part.done();
     const btn = $("c2-send"); btn.disabled = true; btn.textContent = "Enviando...";
-    if (!$("c2-site").value) await sbInsert("consorcio_bevilaqua", { nome, whatsapp: whats, tipo: ans.tipo || null, credito: ans.credito || null, parcela: ans.parcela || null, prazo: ans.prazo || null, origem: "Site, formulário de consórcio" });
+    if (!$("c2-site").value) await sbInsert("consorcio_bevilaqua", { nome, whatsapp: whats, tipo: tipoLead() || null, credito: ans.credito || null, parcela: ans.parcela || null, prazo: ans.prazo || null, origem: "Site, formulário de consórcio" });
     track("Lead", { origem: "consorcio" });
-    let m = "Olá! Quero saber mais sobre consórcio de veículos.\n\nNome: " + nome + "\nWhatsApp: " + whats;
-    Q.forEach(x => { m += "\n" + x.k + ": " + (ans[x.f] || "-"); });
+    let m = "Olá! Quero saber mais sobre consórcio de " + (ans.categoria || "veículo").toLowerCase() + ".\n\nNome: " + nome + "\nWhatsApp: " + whats;
+    getQ().forEach(x => { m += "\n" + x.k + ": " + (ans[x.f] || "-"); });
     const a = $("c2-wa"); a.href = wa(m);
     $("cname").textContent = nome.split(" ")[0];
     btn.disabled = false; btn.textContent = "Enviar";

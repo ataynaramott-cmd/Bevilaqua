@@ -408,6 +408,10 @@ button.pill{border:0;cursor:pointer;font-family:inherit}
 .det .more summary::after{content:" ▾"}
 .det .more[open] summary::after{content:" ▴"}
 .det .more .shots{margin-top:26px;text-align:left}
+.det .more[open] summary{display:none!important}
+.det .more .less{display:block;margin:22px auto 0}
+.det .ml-car.pill:not(#_){background:linear-gradient(180deg,#34d058 0%,#1fa843 55%,#168a35 100%);color:#fff;border:1px solid rgba(255,255,255,.25);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.det .ml-car.pill:not(#_):hover{background:linear-gradient(180deg,#2ec04f 0%,#198f39 55%,#117029 100%)}
 .foot-lead{display:none}
 </style>
 <div class="list">
@@ -437,6 +441,7 @@ button.pill{border:0;cursor:pointer;font-family:inherit}
       <figure><img src="img/sandero-interior.jpg" alt="Painel do Sandero" loading="lazy"><figcaption>Painel</figcaption></figure>
       <figure><img src="img/sandero-multimidia.jpg" alt="Multimídia com câmera de ré do Sandero" loading="lazy"><figcaption>Multimídia e câmera de ré</figcaption></figure>
     </div>
+<button class="pill ghost less" type="button">Ver menos</button>
 </details>
   <div class="bento" id="sandero-itens">
     <article><h3>Conforto</h3><ul><li>Ar-condicionado</li><li>Direção hidráulica</li><li>Vidros elétricos nas 4 portas</li><li>Trava elétrica</li><li>Volante ajustável</li><li>Limpador e desembaçador traseiro</li></ul></article>
@@ -473,6 +478,7 @@ button.pill{border:0;cursor:pointer;font-family:inherit}
       <figure><img src="img/gol-interior.jpg" alt="Painel do Gol G7" loading="lazy"><figcaption>Painel</figcaption></figure>
       <figure><img src="img/gol-cabine.jpg" alt="Cabine do motorista do Gol G7" loading="lazy"><figcaption>Cabine do motorista</figcaption></figure>
     </div>
+<button class="pill ghost less" type="button">Ver menos</button>
 </details>
   <div class="bento" id="gol-itens">
     <article><h3>Conforto</h3><ul><li>Ar-condicionado</li><li>Direção hidráulica</li><li>Vidros elétricos</li><li>Trava elétrica</li><li>Limpador e desembaçador traseiro</li></ul></article>
@@ -509,6 +515,7 @@ button.pill{border:0;cursor:pointer;font-family:inherit}
       <figure><img src="img/spacefox-interior.jpg" alt="Painel do Spacefox" loading="lazy"><figcaption>Painel</figcaption></figure>
       <figure><img src="img/spacefox-cabine.jpg" alt="Cabine do motorista do Spacefox" loading="lazy"><figcaption>Cabine do motorista</figcaption></figure>
     </div>
+<button class="pill ghost less" type="button">Ver menos</button>
 </details>
   <div class="bento" id="spacefox-itens">
     <article><h3>Conforto</h3><ul><li>Ar-condicionado</li><li>Direção hidráulica</li><li>Trava elétrica</li><li>Retrovisores elétricos</li><li>Porta-malas elétrico</li><li>Volante ajustável</li><li>Rodas de liga leve</li></ul></article>
@@ -546,6 +553,7 @@ button.pill{border:0;cursor:pointer;font-family:inherit}
       <figure><img src="img/prisma-multimidia.jpg" alt="Multimídia MyLink do Prisma mostrando a câmera de ré" loading="lazy"><figcaption>Multimídia com câmera de ré</figcaption></figure>
       <figure><img src="img/prisma-cambio.jpg" alt="Alavanca do câmbio automático do Prisma" loading="lazy"><figcaption>Câmbio automático</figcaption></figure>
     </div>
+<button class="pill ghost less" type="button">Ver menos</button>
 </details>
   <div class="bento" id="prisma-itens">
     <article><h3>Conforto</h3><ul><li>Ar-condicionado</li><li>Direção hidráulica</li><li>Piloto automático</li><li>Volante com ajuste de altura</li><li>Vidros nas 4 portas</li><li>Retrovisores elétricos</li><li>Porta-malas elétrico</li></ul></article>
@@ -582,6 +590,7 @@ button.pill{border:0;cursor:pointer;font-family:inherit}
       <figure><img src="img/hb20s-evolution-interior.jpg" alt="Painel do HB20 S prata" loading="lazy"><figcaption>Painel e multimídia</figcaption></figure>
       <figure><img src="img/hb20s-evolution-cabine.jpg" alt="Cabine do motorista do HB20 S prata" loading="lazy"><figcaption>Cabine do motorista</figcaption></figure>
     </div>
+<button class="pill ghost less" type="button">Ver menos</button>
 </details>
   <div class="bento" id="hb20s-evolution-itens">
     <article><h3>Conforto</h3><ul><li>Ar-condicionado digital</li><li>Direção elétrica</li><li>Câmbio automático de 6 marchas</li><li>Vidros elétricos nas 4 portas</li><li>Porta-malas elétrico</li><li>Descanso de braço</li><li>Rodas de liga leve</li></ul></article>
@@ -624,6 +633,7 @@ button.pill{border:0;cursor:pointer;font-family:inherit}
     <figure><img src="img/polo-painel.jpg" alt="Painel de instrumentos do Polo marcando 40.858 km" loading="lazy"><figcaption>Quilometragem real no painel: 40.858 km</figcaption></figure>
     <figure><img src="img/polo-traseira.jpg" alt="Traseira do Polo branco" loading="lazy"><figcaption>Traseira</figcaption></figure>
   </div>
+<button class="pill ghost less" type="button">Ver menos</button>
 </details>
   <div class="bento" id="polo-itens">
     <article><h3>Conforto</h3><ul><li>Ar-condicionado</li><li>Direção elétrica</li><li>Vidros elétricos</li><li>Trava elétrica</li><li>Porta-malas elétrico</li><li>Limpador e desembaçador traseiro</li></ul></article>
@@ -661,6 +671,7 @@ button.pill{border:0;cursor:pointer;font-family:inherit}
       <figure><img src="img/cactus-interior.jpg" alt="Painel do C4 Cactus" loading="lazy"><figcaption>Painel e multimídia</figcaption></figure>
       <figure><img src="img/cactus-cabine.jpg" alt="Cabine do motorista do C4 Cactus" loading="lazy"><figcaption>Cabine do motorista</figcaption></figure>
     </div>
+<button class="pill ghost less" type="button">Ver menos</button>
 </details>
   <div class="bento" id="cactus-itens">
     <article><h3>Conforto</h3><ul><li>Ar-condicionado</li><li>Direção elétrica</li><li>Câmbio automático de 6 marchas</li><li>Piloto automático</li><li>Vidros elétricos nas 4 portas</li><li>Retrovisores elétricos</li><li>Descanso de braço</li><li>Rodas de liga leve</li></ul></article>
@@ -698,6 +709,7 @@ button.pill{border:0;cursor:pointer;font-family:inherit}
       <figure><img src="img/onix-2025-painel.jpg" alt="Painel de instrumentos do Onix marcando 26.392 km" loading="lazy"><figcaption>Quilometragem real no painel: 26.392 km</figcaption></figure>
       <figure><img src="img/onix-2025-cabine.jpg" alt="Cabine do motorista do Onix" loading="lazy"><figcaption>Cabine do motorista</figcaption></figure>
     </div>
+<button class="pill ghost less" type="button">Ver menos</button>
 </details>
   <div class="bento" id="onix-2025-itens">
     <article><h3>Conforto</h3><ul><li>Ar-condicionado</li><li>Direção elétrica</li><li>Vidros elétricos nas 4 portas</li><li>Retrovisores elétricos</li><li>Porta-malas elétrico</li><li>Limpador e desembaçador traseiro</li></ul></article>
@@ -743,6 +755,7 @@ button.pill{border:0;cursor:pointer;font-family:inherit}
       <figure><img src="img/kicks-vidros.jpg" alt="Comandos de vidros e retrovisores elétricos do Kicks" loading="lazy"><figcaption>Vidros e retrovisores elétricos</figcaption></figure>
       <figure><img src="img/kicks-manual.jpg" alt="Manual do proprietário e chave cópia do Kicks" loading="lazy"><figcaption>Manual e chave cópia</figcaption></figure>
     </div>
+<button class="pill ghost less" type="button">Ver menos</button>
 </details>
   <div class="bento" id="kicks-itens">
     <article><h3>Conforto</h3><ul><li>Direção elétrica</li><li>Câmbio automático CVT de 6 marchas</li><li>Vidros elétricos</li><li>Retrovisores elétricos</li><li>Porta-malas com 432 litros</li></ul></article>
@@ -779,6 +792,7 @@ button.pill{border:0;cursor:pointer;font-family:inherit}
       <figure><img src="img/bmw-316i-interior.jpg" alt="Painel da BMW 316i cinza" loading="lazy"><figcaption>Painel e multimídia</figcaption></figure>
       <figure><img src="img/bmw-316i-cabine.jpg" alt="Cabine do motorista da BMW 316i cinza" loading="lazy"><figcaption>Cabine do motorista</figcaption></figure>
     </div>
+<button class="pill ghost less" type="button">Ver menos</button>
 </details>
   <div class="bento" id="bmw-316i-itens">
     <article><h3>Conforto</h3><ul><li>Ar-condicionado</li><li>Direção eletro-hidráulica</li><li>Câmbio automático de 8 marchas</li><li>Bancos em couro</li><li>Piloto automático</li><li>Rodas de liga leve</li></ul></article>
@@ -816,6 +830,7 @@ button.pill{border:0;cursor:pointer;font-family:inherit}
       <figure><img src="img/tracker-premier-cabine.jpg" alt="Cabine do motorista da Tracker Premier" loading="lazy"><figcaption>Cabine do motorista</figcaption></figure>
       <figure><img src="img/tracker-premier-teto.jpg" alt="Teto solar panorâmico da Tracker Premier" loading="lazy"><figcaption>Teto solar panorâmico</figcaption></figure>
     </div>
+<button class="pill ghost less" type="button">Ver menos</button>
 </details>
   <div class="bento" id="tracker-premier-itens">
     <article><h3>Conforto</h3><ul><li>Ar-condicionado digital</li><li>Direção elétrica</li><li>Câmbio automático de 6 marchas</li><li>Teto solar panorâmico elétrico</li><li>Bancos em couro</li><li>Piloto automático</li><li>Retrovisores elétricos</li><li>Descanso de braço</li><li>Rodas de liga leve</li></ul></article>
@@ -852,6 +867,7 @@ button.pill{border:0;cursor:pointer;font-family:inherit}
       <figure><img src="img/rampage-interior.jpg" alt="Painel da Rampage Laramie" loading="lazy"><figcaption>Painel</figcaption></figure>
       <figure><img src="img/rampage-multimidia.jpg" alt="Multimídia e console da Rampage Laramie" loading="lazy"><figcaption>Multimídia e console</figcaption></figure>
     </div>
+<button class="pill ghost less" type="button">Ver menos</button>
 </details>
   <div class="bento" id="rampage-itens">
     <article><h3>Conforto</h3><ul><li>Direção elétrica</li><li>Câmbio automático de 9 marchas</li><li>Ar-condicionado dual zone</li><li>Bancos elétricos</li><li>Bancos em couro</li><li>Descanso de braço</li><li>Vidros elétricos nas 4 portas</li><li>Retrovisores elétricos</li><li>Rodas de liga leve</li></ul></article>
@@ -888,6 +904,7 @@ button.pill{border:0;cursor:pointer;font-family:inherit}
       <figure><img src="img/sw4-interior.jpg" alt="Painel da SW4 prata" loading="lazy"><figcaption>Painel e multimídia</figcaption></figure>
       <figure><img src="img/sw4-cabine.jpg" alt="Cabine do motorista da SW4 prata" loading="lazy"><figcaption>Cabine do motorista</figcaption></figure>
     </div>
+<button class="pill ghost less" type="button">Ver menos</button>
 </details>
   <div class="bento" id="sw4-itens">
     <article><h3>Conforto</h3><ul><li>7 lugares</li><li>Direção hidráulica</li><li>Câmbio automático de 6 velocidades</li><li>Bancos elétricos</li><li>Bancos em couro</li><li>Descanso de braço</li><li>Vidros elétricos nas 4 portas</li><li>Rodas de liga leve</li></ul></article>
@@ -1256,6 +1273,12 @@ document.querySelectorAll(".item").forEach(sec => {
   else link(a, "Olá! Quero fazer a análise do " + sec.dataset.name + ".");  // enquanto não há link do Mercado Livre, abre o WhatsApp
   a.addEventListener("click", () => track("Contact", { canal: url ? "mercado_livre" : "whatsapp_analise", carro: sec.dataset.name }));
 });
+
+/* "Ver menos": fecha a galeria e volta para o botão "Ver mais fotos" */
+document.querySelectorAll(".det .more .less").forEach(b => b.addEventListener("click", () => {
+  const d = b.closest("details"); d.open = false;
+  d.querySelector("summary").scrollIntoView({ block: "center", behavior: "smooth" });
+}));
 
 /* Visualizador 360: lê as fotos em img/<slug>/01.jpg ... NN.jpg.
    Sem as fotos, mostra a foto única e o aviso "em breve". */

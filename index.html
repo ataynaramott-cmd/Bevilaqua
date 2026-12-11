@@ -34,6 +34,8 @@ img,canvas{max-width:100%;display:block}
 h1,h2,h3{text-wrap:balance;letter-spacing:-.03em;line-height:1.05}
 :focus-visible{outline:2px solid var(--red);outline-offset:3px}
 .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+@media(min-width:1100px){.wrap{max-width:min(1480px,94vw)}.gnav .wrap{max-width:min(1480px,94vw)}.local .wrap{max-width:min(1480px,94vw)}.spinwrap{max-width:1180px}.stats,.bento,.det .shots{max-width:1180px}.list{max-width:min(1480px,94vw)!important;grid-template-columns:repeat(3,1fr)!important;gap:22px!important;padding:14px 0 72px!important}}
+@media(min-width:700px) and (max-width:1099px){.list{max-width:min(960px,94vw)}}
 .dark,.light{background:var(--bg);color:var(--fg)}
 .lnk{color:var(--acc);font-size:21px;display:inline-flex;gap:4px;align-items:center}
 .lnk:hover{text-decoration:underline}
@@ -1046,8 +1048,12 @@ button.pill{border:0;cursor:pointer;font-family:inherit}
 .cok h3{font-size:28px;font-weight:700;margin-bottom:8px}
 .cok p{color:var(--mu);margin-bottom:20px}
 @media(max-width:860px){.cons .wrap{grid-template-columns:1fr;gap:36px}.cons{padding:80px 0}}
+.cform .drop{display:flex;flex-direction:column;color:var(--fg);align-items:center;gap:4px;text-align:center;padding:26px 16px;margin:0 0 12px;border:2px dashed var(--line);border-radius:18px;cursor:pointer;color:var(--fg);background:var(--bg);transition:border-color .2s,background .2s}
+.drop b{font-size:17px;margin-top:6px}.drop span{font-size:14px;color:var(--mu)}
+.drop:hover,.drop.over,.drop:focus-visible{border-color:var(--red);outline:0}
+.drop.over{background:color-mix(in srgb,var(--red) 10%,var(--bg))}
 .addfoto{display:block;width:fit-content;cursor:pointer;margin:0 0 10px;font-size:15px;padding:10px 18px}
-.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:4px}
 .thumbs:empty{display:none}
 .thumbs div{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--bg)}
 .thumbs img{width:100%;height:100%;object-fit:cover;display:block}
@@ -1070,6 +1076,14 @@ button.pill{border:0;cursor:pointer;font-family:inherit}
       <form class="cform" id="vform" novalidate>
         <h3>Dados do seu carro</h3>
         <p class="fine">Os dados que você digitar aqui são enviados à equipe da Bevilaqua para contato, mesmo que você não finalize o envio.</p>
+        <div class="f photos"><label id="v-fotos-l">Fotos do carro <span id="v-cnt">(0 de 8)</span></label>
+          <input id="v-fotos" type="file" accept="image/*" multiple hidden>
+          <label class="drop" id="v-drop" for="v-fotos" tabindex="0" role="button" aria-labelledby="v-fotos-l">
+            <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8a2 2 0 0 1 2-2h2l1.5-2h5L16 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg>
+            <b>Toque para escolher fotos</b><span>ou arraste as fotos até aqui</span>
+          </label>
+          <div class="thumbs" id="v-thumbs"></div>
+          <p class="fine" style="margin-top:8px">Frente, traseira, laterais, interior e painel ajudam a gente a avaliar mais rápido. Até 8 fotos.</p></div>
         <div class="f"><label for="v-obj">O que você quer fazer?</label>
           <select id="v-obj" required><option value="Vender">Vender</option><option value="Consignar">Consignar</option><option value="Trocar">Trocar por outro</option></select></div>
         <div class="f"><label for="v-carro">Marca e modelo</label><input id="v-carro" type="text" placeholder="Ex.: Chevrolet Onix 1.0 LT" required></div>
@@ -1080,11 +1094,6 @@ button.pill{border:0;cursor:pointer;font-family:inherit}
         <div class="f"><label for="v-nome">Seu nome</label><input id="v-nome" type="text" autocomplete="name" required></div>
         <div class="f"><label for="v-whats">WhatsApp com DDD</label><input id="v-whats" type="tel" inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000" required></div>
         <div class="f"><label for="v-obs">Algo importante sobre o carro? (opcional)</label><textarea id="v-obs" maxlength="400" placeholder="Ex.: único dono, revisões em dia, detalhes na lataria…"></textarea></div>
-        <div class="f"><label for="v-fotos">Fotos do carro (opcional, até 8)</label>
-          <input id="v-fotos" type="file" accept="image/*" multiple hidden>
-          <label class="pill ghost addfoto" for="v-fotos" role="button" tabindex="0">+ Adicionar fotos</label>
-          <div class="thumbs" id="v-thumbs"></div>
-          <p class="fine" style="margin-top:8px">Frente, traseira, laterais, interior e painel ajudam a gente a avaliar mais rápido.</p></div>
         <div class="hp" aria-hidden="true"><label for="v-site">Não preencha</label><input id="v-site" type="text" tabindex="-1" autocomplete="off"></div>
         <label class="ok"><input id="v-ok" type="checkbox" required><span>Concordo em ser contatado pela Bevilaqua sobre o meu carro.</span></label>
         <button class="pill" id="vsend" type="submit">Enviar dados do carro</button>
@@ -1471,7 +1480,7 @@ const DEPOIMENTOS = [
   /* fotos: escolhe, mostra miniaturas, reduz e envia só no envio do formulário */
   const fotos = [], inp = document.getElementById("v-fotos"), th = document.getElementById("v-thumbs");
   function drawThumbs() {
-    th.textContent = "";
+    th.textContent = ""; document.getElementById("v-cnt").textContent = "(" + fotos.length + " de 8)";
     fotos.forEach((o, i) => {
       const d = document.createElement("div"), im = document.createElement("img"), x = document.createElement("button");
       im.src = o.url; im.alt = "Foto " + (i + 1); x.type = "button"; x.textContent = "×"; x.setAttribute("aria-label", "Remover foto " + (i + 1));
@@ -1479,11 +1488,13 @@ const DEPOIMENTOS = [
       d.append(im, x); th.append(d);
     });
   }
-  inp.addEventListener("change", () => {
-    [...inp.files].forEach(f => { if (fotos.length < 8 && /^image\//.test(f.type)) fotos.push({ file: f, url: URL.createObjectURL(f) }); });
-    inp.value = ""; drawThumbs();
-  });
-  document.querySelector(".addfoto").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); inp.click(); } });
+  const cnt = document.getElementById("v-cnt"), drop = document.getElementById("v-drop");
+  const addFiles = list => { [...list].forEach(f => { if (fotos.length < 8 && /^image\//.test(f.type)) fotos.push({ file: f, url: URL.createObjectURL(f) }); }); drawThumbs(); };
+  inp.addEventListener("change", () => { addFiles(inp.files); inp.value = ""; });
+  drop.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); inp.click(); } });
+  ["dragenter", "dragover"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add("over"); }));
+  ["dragleave", "drop"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove("over"); }));
+  drop.addEventListener("drop", e => addFiles(e.dataTransfer.files));
   function reduzir(file) {
     return new Promise(res => {
       const im = new Image(); im.onload = () => {

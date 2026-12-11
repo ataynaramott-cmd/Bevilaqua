@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bevilaqua Veículos | Carros seminovos</title>
-<meta name="description" content="Carros seminovos revisados, com vista 360°, fotos reais e atendimento direto pelo WhatsApp. Veja o estoque, faça a análise de financiamento e venda ou consigne o seu carro.">
+<meta name="description" content="Carros seminovos revisados, com vista 360°, fotos reais e atendimento direto pelo WhatsApp. Veja o estoque, venda ou consigne o seu carro.">
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
@@ -12,7 +12,7 @@
 <meta property="og:title" content="Bevilaqua Veículos | Carros seminovos">
 <meta property="og:description" content="Veja o estoque com vista 360° e fotos reais e fale direto com a loja pelo WhatsApp.">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"AutoDealer","name":"Bevilaqua Veículos","sameAs":["https://www.instagram.com/bevilaquaveiculos/"],"telephone":"+5514996200203","email":"bevilaquaveiculos@gmail.com","address":{"@type":"PostalAddress","streetAddress":"R. Paraná, 811, Centro","addressLocality":"Ourinhos","addressRegion":"SP","postalCode":"19900-021","addressCountry":"BR"},"openingHours":["Mo-Fr 09:00-18:00","Sa 09:00-13:00"],"description":"Loja de carros seminovos, consignados e consórcio."}</script>
-<meta name="claude:search" content="Site de uma loja de carros seminovos em Ourinhos organizado em abas: início com a história da loja, carros em grade com janela de detalhes e vista 360, venda seu carro, clientes, consórcio com formulário interativo, contato e análise no Mercado Livre. Visual preto com vermelho.">
+<meta name="claude:search" content="Site de uma loja de carros seminovos em Ourinhos organizado em abas: início com a história da loja, carros em grade com janela de detalhes e vista 360, venda seu carro, clientes, consórcio com formulário interativo e contato. Visual preto com vermelho.">
 <script>try{var t=localStorage.getItem("bq-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
 /* Plano: estilo vitrine Apple. Nav fina translúcida, hero tipográfico, tiles, uma seção por carro alternando escuro/claro, barra local fixa, visualizador 360 por arraste, cartões de itens (bento). */
@@ -50,7 +50,8 @@ dialog.det::backdrop{background:rgba(0,0,0,.62);backdrop-filter:blur(8px);-webki
 .det .shots{margin-top:26px}
 .det .shots figure:only-child{flex-basis:100%}
 .det .bento{margin-top:22px;padding-bottom:6px}
-.dcta{text-align:center;padding:26px 22px 34px}
+.dcta{text-align:center;padding:26px 22px 34px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.ml-car[hidden]{display:none!important}
 </style>
 <style id="premium">
 @font-face{font-family:"Inter";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format("woff2")}
@@ -231,7 +232,6 @@ html[data-theme="light"] .home::before{background:radial-gradient(closest-side,r
     </ul>
     <div class="navr">
       <button class="themebtn" id="themebtn" type="button" aria-label="Mudar para o tema claro"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7z"/></svg></button>
-      <a class="navcta" data-tab="analise" href="#analise"><span class="l">Faça sua análise agora mesmo</span><span class="s">Análise</span></a>
     </div>
   </div>
   <div class="menupanel" id="menupanel" hidden>
@@ -241,7 +241,6 @@ html[data-theme="light"] .home::before{background:radial-gradient(closest-side,r
     <a data-tab="clientes" href="#clientes">Clientes</a>
     <a data-tab="consorcio" href="#consorcio">Consórcio</a>
     <a data-tab="contato" href="#contato">Contato</a>
-    <a class="hot" data-tab="analise" href="#analise">Faça sua análise agora mesmo</a>
   </div>
 </nav>
 
@@ -439,7 +438,7 @@ button.pill{border:0;cursor:pointer;font-family:inherit}
     <article><h3>Segurança</h3><ul><li>Airbag e ABS</li><li>Alarme na chave</li><li>Sensor de ré</li></ul></article>
     <article><h3>Procedência</h3><ul><li>Carro de procedência</li><li>Aceito troca</li></ul></article>
   </div>
-    <div class="dcta"><a class="pill wa-car" href="#contato">Tenho interesse neste carro</a></div>
+    <div class="dcta"><a class="pill wa-car" href="#contato">Tenho interesse neste carro</a> <a class="pill ghost ml-car" href="#" target="_blank" rel="noopener" hidden>Fazer análise</a></div>
   </dialog>
   </article>
   <article class="item" id="gol" data-name="Volkswagen Gol G7 1.0 2021" data-brand="Volkswagen" data-body="hatch" data-year="2021" data-auto="0">
@@ -474,7 +473,7 @@ button.pill{border:0;cursor:pointer;font-family:inherit}
     <article><h3>Segurança</h3><ul><li>Airbag e ABS</li></ul></article>
     <article><h3>Procedência</h3><ul><li>Carro de procedência</li><li>Aceito troca</li></ul></article>
   </div>
-    <div class="dcta"><a class="pill wa-car" href="#contato">Tenho interesse neste carro</a></div>
+    <div class="dcta"><a class="pill wa-car" href="#contato">Tenho interesse neste carro</a> <a class="pill ghost ml-car" href="#" target="_blank" rel="noopener" hidden>Fazer análise</a></div>
   </dialog>
   </article>
   <article class="item" id="spacefox" data-name="Volkswagen Spacefox 1.6 Comfortline 2015" data-brand="Volkswagen" data-body="minivan" data-year="2015" data-auto="0">
@@ -509,7 +508,7 @@ button.pill{border:0;cursor:pointer;font-family:inherit}
     <article><h3>Segurança</h3><ul><li>Airbag e ABS</li><li>Faróis de milha</li></ul></article>
     <article><h3>Procedência</h3><ul><li>Carro de procedência</li><li>127 mil km</li><li>Aceito troca</li></ul></article>
   </div>
-    <div class="dcta"><a class="pill wa-car" href="#contato">Tenho interesse neste carro</a></div>
+    <div class="dcta"><a class="pill wa-car" href="#contato">Tenho interesse neste carro</a> <a class="pill ghost ml-car" href="#" target="_blank" rel="noopener" hidden>Fazer análise</a></div>
   </dialog>
   </article>
   <article class="item" id="prisma" data-name="Chevrolet Prisma 1.4 LTZ 2017" data-brand="Chevrolet" data-body="sedan" data-year="2017" data-auto="1">
@@ -545,7 +544,7 @@ button.pill{border:0;cursor:pointer;font-family:inherit}
     <article><h3>Visual e segurança</h3><ul><li>Faróis com LED</li><li>Faróis de milha</li><li>Rodas de liga leve</li><li>Airbag e ABS</li></ul></article>
     <article><h3>Procedência</h3><ul><li>Carro de procedência</li><li>Manual e chave cópia</li><li>Aceito troca</li></ul></article>
   </div>
-    <div class="dcta"><a class="pill wa-car" href="#contato">Tenho interesse neste carro</a></div>
+    <div class="dcta"><a class="pill wa-car" href="#contato">Tenho interesse neste carro</a> <a class="pill ghost ml-car" href="#" target="_blank" rel="noopener" hidden>Fazer análise</a></div>
   </dialog>
   </article>
   <article class="item" id="hb20s-evolution" data-name="Hyundai HB20 S Evolution 1.0 GTDI 2020" data-brand="Hyundai" data-body="sedan" data-year="2020" data-auto="1">
@@ -580,7 +579,7 @@ button.pill{border:0;cursor:pointer;font-family:inherit}
     <article><h3>Segurança</h3><ul><li>Airbag e ABS</li></ul></article>
     <article><h3>Procedência</h3><ul><li>Aceito troca</li></ul></article>
   </div>
-    <div class="dcta"><a class="pill wa-car" href="#contato">Tenho interesse neste carro</a></div>
+    <div class="dcta"><a class="pill wa-car" href="#contato">Tenho interesse neste carro</a> <a class="pill ghost ml-car" href="#" target="_blank" rel="noopener" hidden>Fazer análise</a></div>
   </dialog>
   </article>
   <article class="item" id="polo" data-name="Volkswagen Polo 1.0 2024" data-brand="Volkswagen" data-body="hatch" data-year="2024" data-auto="0">
@@ -622,7 +621,7 @@ button.pill{border:0;cursor:pointer;font-family:inherit}
     <article><h3>Procedência</h3><ul><li>Carro de procedência</li><li>Aceito troca</li></ul></article>
   </div>
 
-    <div class="dcta"><a class="pill wa-car" href="#contato">Tenho interesse neste carro</a></div>
+    <div class="dcta"><a class="pill wa-car" href="#contato">Tenho interesse neste carro</a> <a class="pill ghost ml-car" href="#" target="_blank" rel="noopener" hidden>Fazer análise</a></div>
   </dialog>
   </article>
   <article class="item" id="cactus" data-name="Citroën C4 Cactus Feel 1.5 2022" data-brand="Citroën" data-body="suv" data-year="2022" data-auto="1">
@@ -657,7 +656,7 @@ button.pill{border:0;cursor:pointer;font-family:inherit}
     <article><h3>Segurança</h3><ul><li>Airbag e ABS</li><li>Faróis de milha</li></ul></article>
     <article><h3>Procedência</h3><ul><li>Carro de procedência</li><li>Aceito troca</li></ul></article>
   </div>
-    <div class="dcta"><a class="pill wa-car" href="#contato">Tenho interesse neste carro</a></div>
+    <div class="dcta"><a class="pill wa-car" href="#contato">Tenho interesse neste carro</a> <a class="pill ghost ml-car" href="#" target="_blank" rel="noopener" hidden>Fazer análise</a></div>
   </dialog>
   </article>
   <article class="item" id="onix-2025" data-name="Chevrolet Onix LT 1.0 2025" data-brand="Chevrolet" data-body="hatch" data-year="2025" data-auto="0">
@@ -693,7 +692,7 @@ button.pill{border:0;cursor:pointer;font-family:inherit}
     <article><h3>Segurança</h3><ul><li>Airbag e ABS</li></ul></article>
     <article><h3>Procedência</h3><ul><li>Carro com 26 mil km</li><li>Aceito troca</li></ul></article>
   </div>
-    <div class="dcta"><a class="pill wa-car" href="#contato">Tenho interesse neste carro</a></div>
+    <div class="dcta"><a class="pill wa-car" href="#contato">Tenho interesse neste carro</a> <a class="pill ghost ml-car" href="#" target="_blank" rel="noopener" hidden>Fazer análise</a></div>
   </dialog>
   </article>
   <article class="item" id="bmw-316i" data-name="BMW 316i 2014" data-brand="BMW" data-body="sedan" data-year="2014" data-auto="1">
@@ -728,7 +727,7 @@ button.pill{border:0;cursor:pointer;font-family:inherit}
     <article><h3>Segurança</h3><ul><li>Airbag e ABS</li><li>Freio a disco ventilado</li></ul></article>
     <article><h3>Procedência</h3><ul><li>Carro sem detalhes</li><li>Carro de procedência</li><li>Manual e chave cópia</li><li>Aceito troca</li></ul></article>
   </div>
-    <div class="dcta"><a class="pill wa-car" href="#contato">Tenho interesse neste carro</a></div>
+    <div class="dcta"><a class="pill wa-car" href="#contato">Tenho interesse neste carro</a> <a class="pill ghost ml-car" href="#" target="_blank" rel="noopener" hidden>Fazer análise</a></div>
   </dialog>
   </article>
   <article class="item" id="tracker-premier" data-name="Chevrolet Tracker 1.2 Premier 2025" data-brand="Chevrolet" data-body="suv" data-year="2025" data-auto="1">
@@ -764,7 +763,7 @@ button.pill{border:0;cursor:pointer;font-family:inherit}
     <article><h3>Segurança</h3><ul><li>6 airbags e ABS</li><li>Sensor de frenagem</li><li>Sensor de ponto cego</li><li>Sensor frontal e traseiro</li></ul></article>
     <article><h3>Procedência</h3><ul><li>Carro de procedência</li><li>Manual e chave cópia</li><li>Aceito troca</li></ul></article>
   </div>
-    <div class="dcta"><a class="pill wa-car" href="#contato">Tenho interesse neste carro</a></div>
+    <div class="dcta"><a class="pill wa-car" href="#contato">Tenho interesse neste carro</a> <a class="pill ghost ml-car" href="#" target="_blank" rel="noopener" hidden>Fazer análise</a></div>
   </dialog>
   </article>
   <article class="item" id="rampage" data-name="RAM Rampage Laramie 2.0 Turbo Diesel 2024" data-brand="RAM" data-body="picape" data-year="2024" data-auto="1">
@@ -799,7 +798,7 @@ button.pill{border:0;cursor:pointer;font-family:inherit}
     <article><h3>Segurança</h3><ul><li>7 airbags (frontais e laterais)</li></ul></article>
     <article><h3>Procedência</h3><ul><li>Único dono</li><li>Todas as revisões na concessionária</li><li>Picape de procedência</li></ul></article>
   </div>
-    <div class="dcta"><a class="pill wa-car" href="#contato">Tenho interesse neste carro</a></div>
+    <div class="dcta"><a class="pill wa-car" href="#contato">Tenho interesse neste carro</a> <a class="pill ghost ml-car" href="#" target="_blank" rel="noopener" hidden>Fazer análise</a></div>
   </dialog>
   </article>
   <article class="item" id="sw4" data-name="Toyota SW4 SRX 2.8 Turbo Diesel 2023" data-brand="Toyota" data-body="suv" data-year="2023" data-auto="1">
@@ -834,7 +833,7 @@ button.pill{border:0;cursor:pointer;font-family:inherit}
     <article><h3>Segurança</h3><ul><li>7 airbags</li></ul></article>
     <article><h3>Procedência</h3><ul><li>Todas as revisões na concessionária</li><li>Garantia de fábrica</li><li>Manual e chave cópia</li><li>Aceito troca por mais nova</li></ul></article>
   </div>
-    <div class="dcta"><a class="pill wa-car" href="#contato">Tenho interesse neste carro</a></div>
+    <div class="dcta"><a class="pill wa-car" href="#contato">Tenho interesse neste carro</a> <a class="pill ghost ml-car" href="#" target="_blank" rel="noopener" hidden>Fazer análise</a></div>
   </dialog>
   </article>
 </div>
@@ -873,16 +872,6 @@ button.pill{border:0;cursor:pointer;font-family:inherit}
 .an .auto b{color:var(--fg)}
 </style>
 
-
-<section class="layer an" id="analise" hidden>
-  <div class="wrap">
-    <p class="eyebrow">Mercado Livre</p>
-    <h2>Faça sua análise agora mesmo.</h2>
-    <p class="lead">Faça o cálculo direto no Mercado Livre. Toque no botão e a gente leva você até lá.</p>
-    <a class="pill big" id="an-go" href="#analise" target="_blank" rel="noopener">Ir para o Mercado Livre</a>
-    <p class="auto" id="an-auto" hidden>Levando você ao Mercado Livre em <b id="an-time">6</b>s. <button class="clear" id="an-cancel" type="button">Cancelar</button></p>
-  </div>
-</section>
 
 <style>
 .clients{background:var(--bg);border-top:1px solid var(--line);padding:96px 0;text-align:center}
@@ -1031,7 +1020,7 @@ button.pill{border:0;cursor:pointer;font-family:inherit}
 </style>
 <footer class="foot">
   <div class="wrap">
-    <nav class="fl" aria-label="Rodapé"><a href="#inicio">Início</a><a href="#estoque">Carros</a><a href="#venda">Venda seu carro</a><a href="#analise">Análise</a><a href="#clientes">Clientes</a><a href="#consorcio">Consórcio</a><a href="#contato">Contato</a><a href="https://www.instagram.com/bevilaquaveiculos/" target="_blank" rel="noopener">Instagram</a></nav>
+    <nav class="fl" aria-label="Rodapé"><a href="#inicio">Início</a><a href="#estoque">Carros</a><a href="#venda">Venda seu carro</a><a href="#clientes">Clientes</a><a href="#consorcio">Consórcio</a><a href="#contato">Contato</a><a href="https://www.instagram.com/bevilaquaveiculos/" target="_blank" rel="noopener">Instagram</a></nav>
     <p class="fine">© Bevilaqua Veículos · CNPJ 33.469.301/0001-18. Valores e condições sujeitos a confirmação pelo WhatsApp.</p>
   </div>
 </footer>
@@ -1177,6 +1166,30 @@ function partialLead(table, getRow, ignore) {
 document.querySelectorAll(".wa-geral").forEach(a => link(a, "Olá! Vim pelo site da Bevilaqua Veículos e queria mais informações."));
 document.querySelectorAll(".item").forEach(sec => {
   sec.querySelectorAll(".wa-car").forEach(a => link(a, "Olá! Tenho interesse no " + sec.dataset.name + ". Ainda está disponível?"));
+});
+
+/* Botão "Fazer análise" dentro de cada carro: leva ao anúncio do carro no Mercado Livre.
+   Cole o link do anúncio de cada carro abaixo. Enquanto o link estiver vazio, o botão fica escondido. */
+const ML_LINKS = {
+  "sandero": "",
+  "gol": "",
+  "spacefox": "",
+  "prisma": "",
+  "hb20s-evolution": "",
+  "polo": "",
+  "cactus": "",
+  "onix-2025": "",
+  "bmw-316i": "",
+  "tracker-premier": "",
+  "rampage": "",
+  "sw4": ""
+};
+document.querySelectorAll(".item").forEach(sec => {
+  const a = sec.querySelector(".ml-car");
+  const url = ML_LINKS[sec.id];
+  if (!a || !url) return;
+  a.href = url; a.hidden = false;
+  a.addEventListener("click", () => track("Contact", { canal: "mercado_livre", carro: sec.dataset.name }));
 });
 
 /* Visualizador 360: lê as fotos em img/<slug>/01.jpg ... NN.jpg.
@@ -1332,20 +1345,6 @@ const DEPOIMENTOS = [
   });
 })();
 
-/* Aba de análise: leva ao Mercado Livre (independente do quiz) */
-const ML_URL = "https://carros.mercadolivre.com.br/"; // troque pelo link da loja ou do anúncio no Mercado Livre
-let cd = null;
-function analysisCountdown(on) {
-  clearInterval(cd);
-  const box = document.getElementById("an-auto"), t = document.getElementById("an-time");
-  document.getElementById("an-go").href = ML_URL;
-  box.hidden = true;
-  if (!on || window.top !== window) return; // dentro de moldura (pré-visualização) só o botão funciona
-  let n = 6; t.textContent = n; box.hidden = false;
-  cd = setInterval(() => { n--; t.textContent = n; if (n <= 0) { clearInterval(cd); location.href = ML_URL; } }, 1000);
-}
-document.getElementById("an-cancel").addEventListener("click", () => { clearInterval(cd); document.getElementById("an-auto").hidden = true; });
-
 /* Consórcio: formulário interativo, uma pergunta por vez */
 (function () {
   const Q = [
@@ -1475,7 +1474,6 @@ document.querySelectorAll(".item").forEach(it => {
       if (a.dataset.tab === id) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
     window.scrollTo({ top: 0, behavior: "auto" });
-    analysisCountdown(id === "analise");
     track("tab_view", { aba: id });
   }
   addEventListener("hashchange", route);

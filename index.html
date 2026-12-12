@@ -1048,6 +1048,15 @@ button.pill{border:0;cursor:pointer;font-family:inherit}
 .cok h3{font-size:28px;font-weight:700;margin-bottom:8px}
 .cok p{color:var(--mu);margin-bottom:20px}
 @media(max-width:860px){.cons .wrap{grid-template-columns:1fr;gap:36px}.cons{padding:80px 0}}
+dialog.sim{border:0;border-radius:26px;padding:0;width:min(520px,94vw);max-height:92vh;overflow:auto;margin:auto;background:var(--card);color:var(--fg);overscroll-behavior:contain}
+dialog.sim::backdrop{background:rgba(0,0,0,.66);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.sim .sbody{padding:30px 26px 28px}
+.sim h3{font-size:24px;font-weight:700;margin:0 0 6px}
+.sim .sub{color:var(--mu);font-size:15px;margin:0 0 18px}
+.sim .x{position:absolute;top:12px;right:14px;width:36px;height:36px;border-radius:50%;border:0;background:var(--bg);color:var(--fg);font-size:22px;cursor:pointer;line-height:1}
+.sim input[readonly]{opacity:.85}
+.sim .priv{font-size:13px;color:var(--mu);margin:10px 0 0}
+.sim .cok{text-align:center}
 .cform .drop{display:flex;flex-direction:column;color:var(--fg);align-items:center;gap:4px;text-align:center;padding:26px 16px;margin:0 0 12px;border:2px dashed var(--line);border-radius:18px;cursor:pointer;color:var(--fg);background:var(--bg);transition:border-color .2s,background .2s}
 .drop b{font-size:17px;margin-top:6px}.drop span{font-size:14px;color:var(--mu)}
 .drop:hover,.drop.over,.drop:focus-visible{border-color:var(--red);outline:0}
@@ -1215,6 +1224,32 @@ dialog.cflow::backdrop{background:var(--bg)}
   </div>
 </dialog>
 
+<dialog class="sim" id="simdlg" aria-labelledby="sim-t">
+  <button class="x" type="button" id="sim-x" aria-label="Fechar">×</button>
+  <div class="sbody">
+    <form class="cform" id="sform" novalidate>
+      <h3 id="sim-t">Simule sua compra</h3>
+      <p class="sub">Preencha rapidinho e a equipe já chama você no WhatsApp com a simulação pronta.</p>
+      <div class="f"><label for="s-carro">Carro que você quer</label><input id="s-carro" type="text" readonly></div>
+      <div class="two">
+        <div class="f"><label for="s-valor">Valor que quer pagar no veículo</label><input id="s-valor" type="text" inputmode="numeric" maxlength="16" placeholder="R$ 0" required></div>
+        <div class="f"><label for="s-parc">Parcela que cabe por mês</label><input id="s-parc" type="text" inputmode="numeric" maxlength="16" placeholder="R$ 0" required></div>
+      </div>
+      <div class="f"><label for="s-cpf">CPF</label><input id="s-cpf" type="text" inputmode="numeric" maxlength="14" placeholder="000.000.000-00" autocomplete="off" required></div>
+      <div class="f"><label for="s-nome">Seu nome</label><input id="s-nome" type="text" autocomplete="name" required></div>
+      <div class="f"><label for="s-whats">WhatsApp com DDD</label><input id="s-whats" type="tel" inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000" required></div>
+      <div class="hp" aria-hidden="true"><label for="s-site">Não preencha</label><input id="s-site" type="text" tabindex="-1" autocomplete="off"></div>
+      <label class="ok"><input id="s-ok" type="checkbox" required><span>Autorizo a Bevilaqua a usar meu CPF só para fazer a simulação de financiamento e entrar em contato comigo.</span></label>
+      <button class="pill" id="ssend" type="submit">Enviar e continuar</button>
+      <p class="priv">Seus dados ficam guardados com segurança e não são compartilhados.</p>
+    </form>
+    <div class="cok" id="sok" hidden>
+      <h3>Tudo certo!</h3>
+      <p class="sub">Agora é só tocar no botão e falar com a gente no WhatsApp.</p>
+      <a class="pill" id="s-wa" href="#" target="_blank" rel="noopener">Abrir WhatsApp</a>
+    </div>
+  </div>
+</dialog>
 <script>
 // Número do WhatsApp (o mesmo dos botões do site antigo): 55 + DDD + número
 const WA_NUMBER = "5514996200203";
@@ -1268,8 +1303,8 @@ addEventListener("popstate", () => { if (dlgOpen) { const d = dlgOpen; dlgOpen =
 const SUPABASE_URL = "https://fqkzwbpjphudutbyrgby.supabase.co";
 const SUPABASE_KEY = "sb_publishable_Y1Wayt4hV8ZUDf7nG1sXUw_lZ2zb5Fc"; // chave pública (publishable), pode ficar no site
 const LEAD_EMAIL = "bevilaquaveiculos@gmail.com";
-const LEAD_TITLES = { avaliacoes_bevilaqua: "Novo lead: Venda, consignação ou troca", consorcio_bevilaqua: "Novo lead: Consórcio", leads_bevilaqua: "Novo lead: Proposta de compra" };
-const LEAD_LABELS = { nome: "Nome", whatsapp: "WhatsApp", objetivo: "O que quer fazer", carro: "Carro", ano: "Ano", km: "Km", obs: "Observações", tipo: "Veículo desejado", credito: "Crédito", parcela: "Parcela", prazo: "Prazo", score: "Score", entrada: "Entrada", troca: "Carro na troca", fotos: "Fotos (links)", origem: "Origem" };
+const LEAD_TITLES = { avaliacoes_bevilaqua: "Novo lead: Venda, consignação ou troca", consorcio_bevilaqua: "Novo lead: Consórcio", leads_bevilaqua: "Novo lead: Compra / simulação" };
+const LEAD_LABELS = { nome: "Nome", whatsapp: "WhatsApp", objetivo: "O que quer fazer", carro: "Carro", ano: "Ano", km: "Km", obs: "Observações", tipo: "Veículo desejado", preco: "Valor desejado", credito: "Crédito", parcela: "Parcela", prazo: "Prazo", score: "Score", entrada: "Entrada", troca: "Carro na troca", fotos: "Fotos (links)", origem: "Origem" };
 async function post(url, opts) {
   const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 7000);
   try { await fetch(url, { ...opts, signal: ctl.signal }); } catch (_) {} finally { clearTimeout(to); }
@@ -1287,7 +1322,8 @@ function mailLead(table, row, partial) {
   const base = LEAD_TITLES[table] || "Novo lead do site";
   const mail = { _subject: (partial ? "INCOMPLETO (não finalizou) | " + base.replace("Novo lead: ", "") : base) + " | " + (row.nome || "sem nome"), _template: "table", _captcha: "false" };
   if (partial) mail["Status"] = "Preencheu parte do formulário e não finalizou";
-  Object.keys(row).forEach(k => { if (row[k]) mail[LEAD_LABELS[k] || k] = row[k]; });
+  Object.keys(row).forEach(k => { if (row[k] && k !== "cpf") mail[LEAD_LABELS[k] || k] = row[k]; });
+  if (row.cpf) mail["CPF"] = "informado (ver no painel do banco)";
   return post("https://formsubmit.co/ajax/" + LEAD_EMAIL, {
     method: "POST", keepalive: true, headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(mail)
   });
@@ -1540,6 +1576,50 @@ const DEPOIMENTOS = [
     const a = document.getElementById("v-wa"); a.href = wa(m); a.target = "_blank"; a.rel = "noopener";
     b.disabled = false; b.textContent = "Enviar dados do carro";
     f.hidden = true; ok.hidden = false;
+  });
+})();
+
+/* Simulação dentro do carro: "Tenho interesse" abre o formulário (com CPF) e só depois libera o WhatsApp */
+(function () {
+  const dlg = document.getElementById("simdlg"), f = document.getElementById("sform"), ok = document.getElementById("sok");
+  const v = id => document.getElementById(id).value.trim();
+  const money = el => el.addEventListener("input", () => { const d = el.value.replace(/\D/g, "").slice(0, 9); el.value = d ? "R$ " + (+d).toLocaleString("pt-BR") : ""; });
+  money(document.getElementById("s-valor")); money(document.getElementById("s-parc"));
+  const cpf = document.getElementById("s-cpf");
+  cpf.addEventListener("input", () => { const d = cpf.value.replace(/\D/g, "").slice(0, 11); cpf.value = d.replace(/(\d{3})(\d)/, "$1.$2").replace(/(\d{3})(\d)/, "$1.$2").replace(/(\d{3})(\d{1,2})$/, "$1-$2"); });
+  function cpfOk(c) {
+    const d = c.replace(/\D/g, ""); if (d.length !== 11 || /^(\d)\1+$/.test(d)) return false;
+    for (let t = 9; t < 11; t++) { let s = 0; for (let i = 0; i < t; i++) s += +d[i] * (t + 1 - i); if ((s * 10) % 11 % 10 !== +d[t]) return false; }
+    return true;
+  }
+  let car = "";
+  const rowOf = () => v("s-site") ? {} : ({ nome: v("s-nome"), whatsapp: v("s-whats"), tipo: car, preco: v("s-valor"), parcela: v("s-parc"), cpf: v("s-cpf"), origem: "Site, simulação dentro do carro" });
+  /* aviso de formulário incompleto nunca leva o CPF */
+  const part = partialLead("leads_bevilaqua", () => { const r = rowOf(); delete r.cpf; return (r.nome || r.whatsapp) ? r : {}; }, ["tipo", "origem"]);
+  f.addEventListener("input", part.touch);
+  function abrir(nome) {
+    car = nome; document.getElementById("s-carro").value = nome; f.hidden = false; ok.hidden = true; f.reset(); document.getElementById("s-carro").value = nome; part.reset();
+    if (!dlg.open) dlg.showModal();
+  }
+  document.querySelectorAll("dialog.det").forEach(d => {
+    const sec = document.getElementById(d.id.replace(/^d-/, "")); if (!sec) return;
+    d.querySelectorAll(".dcta .wa-car").forEach(a =>
+      a.addEventListener("click", e => { e.preventDefault(); e.stopImmediatePropagation(); abrir(sec.dataset.name); }, true));
+  });
+  document.getElementById("sim-x").addEventListener("click", () => dlg.close());
+  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+  f.addEventListener("submit", async e => {
+    e.preventDefault();
+    document.getElementById("s-cpf").setCustomValidity(cpfOk(cpf.value) ? "" : "Digite um CPF válido.");
+    document.getElementById("s-valor").setCustomValidity(v("s-valor") ? "" : "Informe o valor.");
+    if (!f.reportValidity()) return;
+    part.done();
+    const b = document.getElementById("ssend"); b.disabled = true; b.textContent = "Enviando...";
+    if (!v("s-site")) await sbInsert("leads_bevilaqua", rowOf());
+    track("Lead", { origem: "simulacao_carro" });
+    const m = "Olá! Quero simular a compra do " + car + ".\n\nValor que quero pagar no veículo: " + v("s-valor") + "\nParcela que cabe por mês: " + v("s-parc") + "\n\nNome: " + v("s-nome") + "\nWhatsApp: " + v("s-whats") + "\n(CPF enviado pelo site)";
+    const a = document.getElementById("s-wa"); a.href = wa(m);
+    b.disabled = false; b.textContent = "Enviar e continuar"; f.hidden = true; ok.hidden = false;
   });
 })();
 

@@ -54,10 +54,10 @@ h1,h2,h3{text-wrap:balance;letter-spacing:-.03em;line-height:1.05}
 .xph .lights i{position:absolute;top:10px;width:9px;height:13px;border-radius:50% 50% 55% 55%;background:var(--c);box-shadow:0 0 10px 2px var(--c);animation:twk 2.4s ease-in-out infinite;animation-delay:var(--d)}
 .xph .lights svg{position:absolute;inset:0;width:100%;height:30px}
 @keyframes twk{0%,100%{opacity:1}50%{opacity:.35}}
-.phone{position:relative;border-radius:46px;padding:11px;background:linear-gradient(155deg,#e5173f 0%,#8a0b1f 42%,#145c36 100%);box-shadow:0 26px 54px rgba(0,0,0,.6),inset 0 0 0 2px rgba(255,255,255,.14)}
+.phone{position:relative;border-radius:36px;padding:9px;background:linear-gradient(155deg,#e5173f 0%,#8a0b1f 42%,#145c36 100%);box-shadow:0 26px 54px rgba(0,0,0,.6),inset 0 0 0 2px rgba(255,255,255,.14)}
 .phone::before{content:"";position:absolute;left:22px;right:22px;top:-7px;height:15px;border-radius:15px;background:#fff;z-index:3;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4));box-shadow:0 7px 0 -2px rgba(255,255,255,.0)}
-.phone .scr{position:relative;border-radius:36px;overflow:hidden;background:#000;aspect-ratio:9/16}
-.phone video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#000}
+.phone .scr{position:relative;border-radius:26px;overflow:hidden;background:#000;aspect-ratio:9/16}
+.phone video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;background:#000}
 .phone .isl{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:32%;height:20px;border-radius:20px;background:#000;z-index:3;pointer-events:none}
 .playbtn{position:absolute;inset:0;margin:auto;width:72px;height:72px;border:0;border-radius:50%;background:linear-gradient(160deg,#ff3b55,#c8102e);color:#fff;display:grid;place-items:center;cursor:pointer;z-index:2;box-shadow:0 10px 26px rgba(0,0,0,.55),0 0 0 6px rgba(255,255,255,.18);transition:transform .2s}
 .playbtn:hover{transform:scale(1.07)}
@@ -1535,7 +1535,7 @@ document.querySelectorAll("dialog.det").forEach(d => {
     const a = document.createElement("article"); a.className = "xph";
     let lights = ""; for (let k = 0; k < 6; k++) { const x = 6 + k * 17.6, y = 12 + Math.sin(k * 1.25) * 5; lights += '<i style="left:' + x + '%;top:' + y + 'px;--c:' + cores[(k + i) % 4] + ';--d:' + (k * 0.37).toFixed(2) + 's"></i>'; }
     a.innerHTML = '<div class="lights">' + ROPE + lights + '</div>' + (i % 2 === 0 ? HAT : "") +
-      '<div class="phone"><div class="scr"><span class="isl"></span>' +
+      '<div class="phone"><div class="scr">' +
       '<video playsinline preload="none" poster="' + d.p + '" src="' + d.v + '" aria-label="Depoimento de cliente ' + (i + 1) + '"></video>' +
       '<button class="playbtn" type="button" aria-label="Assistir depoimento ' + (i + 1) + '"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button></div></div>' +
       '<p class="cap"><b>Cliente Bevilaqua</b> · toque para assistir</p>';

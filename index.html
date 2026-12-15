@@ -42,6 +42,37 @@ h1,h2,h3{text-wrap:balance;letter-spacing:-.03em;line-height:1.05}
 .pill{display:inline-block;background:var(--red);color:#fff;font-size:17px;padding:10px 22px;border-radius:980px;transition:background .2s}
 .pill:hover{background:#c9102f}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ===== Natal ===== */
+:root{--xgreen:#1f8a4c;--gold:#f6c453}
+.xstripe{height:5px;background:repeating-linear-gradient(135deg,#e5173f 0 14px,#fff 14px 22px,#1f8a4c 22px 36px,#fff 36px 44px)}
+.clients .eyebrow,.cons .eyebrow,.prop .eyebrow{color:var(--gold)}
+.clients{background:radial-gradient(900px 380px at 50% 0,rgba(31,138,76,.16),transparent 70%),radial-gradient(700px 320px at 90% 8%,rgba(229,23,63,.14),transparent 70%),var(--bg)}
+.xdepo{display:grid;grid-template-columns:repeat(4,1fr);gap:40px 28px;max-width:1180px;margin:0 auto;padding:6px 0 18px}
+.xph{position:relative;padding-top:38px;text-align:center}
+.xph .lights{position:absolute;top:0;left:-6px;right:-6px;height:44px;pointer-events:none;z-index:4}
+.xph .lights i{position:absolute;top:10px;width:9px;height:13px;border-radius:50% 50% 55% 55%;background:var(--c);box-shadow:0 0 10px 2px var(--c);animation:twk 2.4s ease-in-out infinite;animation-delay:var(--d)}
+.xph .lights svg{position:absolute;inset:0;width:100%;height:30px}
+@keyframes twk{0%,100%{opacity:1}50%{opacity:.35}}
+.phone{position:relative;border-radius:46px;padding:11px;background:linear-gradient(155deg,#e5173f 0%,#8a0b1f 42%,#145c36 100%);box-shadow:0 26px 54px rgba(0,0,0,.6),inset 0 0 0 2px rgba(255,255,255,.14)}
+.phone::before{content:"";position:absolute;left:22px;right:22px;top:-7px;height:15px;border-radius:15px;background:#fff;z-index:3;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4));box-shadow:0 7px 0 -2px rgba(255,255,255,.0)}
+.phone .scr{position:relative;border-radius:36px;overflow:hidden;background:#000;aspect-ratio:9/16}
+.phone video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#000}
+.phone .isl{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:32%;height:20px;border-radius:20px;background:#000;z-index:3;pointer-events:none}
+.playbtn{position:absolute;inset:0;margin:auto;width:72px;height:72px;border:0;border-radius:50%;background:linear-gradient(160deg,#ff3b55,#c8102e);color:#fff;display:grid;place-items:center;cursor:pointer;z-index:2;box-shadow:0 10px 26px rgba(0,0,0,.55),0 0 0 6px rgba(255,255,255,.18);transition:transform .2s}
+.playbtn:hover{transform:scale(1.07)}
+.playbtn svg{margin-left:4px}
+.xph.playing .playbtn{display:none}
+.xph .hat{position:absolute;right:-16px;top:-2px;width:64px;transform:rotate(14deg);z-index:5;pointer-events:none;filter:drop-shadow(0 3px 3px rgba(0,0,0,.4))}
+.xph .cap{margin-top:16px;font-size:15px;color:var(--mu)}
+.xph .cap b{color:var(--gold);font-weight:600}
+@media(max-width:899px){
+  .xdepo{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:26px;padding:10px 30px 24px;margin:0 -22px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .xdepo::-webkit-scrollbar{display:none}
+  .xph{flex:0 0 min(64vw,270px);scroll-snap-align:center}
+}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:6}
+.xfoot{margin:0 auto;padding:18px 16px 26px;text-align:center;color:var(--gold);font-size:15px}
 </style>
 <style>
 button.lnk{background:none;border:0;font-family:inherit;cursor:pointer;padding:0}
@@ -223,7 +254,8 @@ html[data-theme="light"] .home::before{background:radial-gradient(closest-side,r
 @media(min-width:761px){.menupanel{display:none!important}}
 </style>
 <div class="progress" id="progress" aria-hidden="true"></div>
-<div class="logobar"><a href="#inicio" aria-label="Bevilaqua Veículos, início"><img src="img/logo-top.png" alt="Bevilaqua Veículos. Confiança que te leva mais longe!"></a></div>
+<div class="xstripe" aria-hidden="true"></div>
+<div class="logobar"><a href="#inicio" aria-label="Bevilaqua Veículos, início"><img src="img/logo-natal.png" alt="Bevilaqua Veículos. Confiança que te leva mais longe!" width="940" height="457"></a></div>
 <nav class="gnav" aria-label="Principal">
   <div class="wrap">
     <button class="menubtn" id="menubtn" type="button" aria-expanded="false" aria-controls="menupanel"><span class="vm">Ver mais</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
@@ -1121,6 +1153,7 @@ dialog.sim::backdrop{background:rgba(0,0,0,.66);backdrop-filter:blur(8px);-webki
     <p class="eyebrow">Clientes</p>
     <h2>Quem já saiu dirigindo.</h2>
     <p class="sub">O que dizem os clientes que compraram na Bevilaqua.</p>
+    <div class="xdepo" id="xdepo"></div>
     <div class="depo" id="depo"></div>
   </div>
 </section>
@@ -1175,6 +1208,7 @@ dialog.sim::backdrop{background:rgba(0,0,0,.66);backdrop-filter:blur(8px);-webki
 .biglogo{display:block;width:min(680px,94%);height:auto;margin:40px auto 0}
 </style>
 <footer class="foot">
+  <p class="xfoot">Boas festas! A Bevilaqua deseja a você um Feliz Natal e um ótimo ano novo.</p>
   <div class="wrap">
     <nav class="fl" aria-label="Rodapé"><a href="#inicio">Início</a><a href="#estoque">Carros</a><a href="#venda">Venda seu carro</a><a href="#clientes">Clientes</a><a href="#consorcio">Consórcio</a><a href="#contato">Contato</a><a href="https://www.instagram.com/bevilaquaveiculos/" target="_blank" rel="noopener">Instagram</a></nav>
     <p class="fine">© Bevilaqua Veículos · CNPJ 33.469.301/0001-18. Valores e condições sujeitos a confirmação pelo WhatsApp.</p>
@@ -1224,6 +1258,7 @@ dialog.cflow::backdrop{background:var(--bg)}
   </div>
 </dialog>
 
+<canvas id="snow" aria-hidden="true"></canvas>
 <dialog class="sim" id="simdlg" aria-labelledby="sim-t">
   <button class="x" type="button" id="sim-x" aria-label="Fechar">×</button>
   <div class="sbody">
@@ -1489,6 +1524,58 @@ document.querySelectorAll("dialog.det").forEach(d => {
   d.addEventListener("click", e => { const r = d.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close(); });
 });
 
+/* Depoimentos em vídeo: mockup de Natal. Nada toca sozinho: só no clique do play. */
+(function () {
+  const el = document.getElementById("xdepo"); if (!el) return;
+  const VIDEOS = [{ v: "video/dep1.mp4", p: "video/dep1.jpg" }, { v: "video/dep2.mp4", p: "video/dep2.jpg" }, { v: "video/dep3.mp4", p: "video/dep3.jpg" }, { v: "video/dep4.mp4", p: "video/dep4.jpg" }];
+  const cores = ["#ff3b55", "#ffd24a", "#3ddc84", "#4cc3ff"];
+  const HAT = '<svg class="hat" viewBox="0 0 64 56" aria-hidden="true"><path d="M8 40C8 18 22 4 40 4c8 0 14 5 15 12 4 6 6 14 6 24z" fill="#d71920" stroke="#1a1114" stroke-width="3"/><rect x="2" y="36" width="60" height="16" rx="8" fill="#fff" stroke="#1a1114" stroke-width="3"/><circle cx="46" cy="9" r="7" fill="#fff" stroke="#1a1114" stroke-width="3"/></svg>';
+  const ROPE = '<svg viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 Q25 26 50 12 T100 4" fill="none" stroke="#1d3d2b" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>';
+  VIDEOS.forEach((d, i) => {
+    const a = document.createElement("article"); a.className = "xph";
+    let lights = ""; for (let k = 0; k < 6; k++) { const x = 6 + k * 17.6, y = 12 + Math.sin(k * 1.25) * 5; lights += '<i style="left:' + x + '%;top:' + y + 'px;--c:' + cores[(k + i) % 4] + ';--d:' + (k * 0.37).toFixed(2) + 's"></i>'; }
+    a.innerHTML = '<div class="lights">' + ROPE + lights + '</div>' + (i % 2 === 0 ? HAT : "") +
+      '<div class="phone"><div class="scr"><span class="isl"></span>' +
+      '<video playsinline preload="none" poster="' + d.p + '" src="' + d.v + '" aria-label="Depoimento de cliente ' + (i + 1) + '"></video>' +
+      '<button class="playbtn" type="button" aria-label="Assistir depoimento ' + (i + 1) + '"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button></div></div>' +
+      '<p class="cap"><b>Cliente Bevilaqua</b> · toque para assistir</p>';
+    const v = a.querySelector("video"), b = a.querySelector(".playbtn");
+    b.addEventListener("click", () => {
+      document.querySelectorAll("#xdepo video").forEach(o => { if (o !== v) o.pause(); });
+      v.controls = true; v.play().catch(() => {});
+    });
+    v.addEventListener("play", () => a.classList.add("playing"));
+    v.addEventListener("pause", () => { if (v.ended || v.currentTime === 0) { a.classList.remove("playing"); v.controls = false; } });
+    v.addEventListener("ended", () => { a.classList.remove("playing"); v.controls = false; v.load(); });
+    el.append(a);
+  });
+  /* troca de aba: para qualquer vídeo que esteja tocando */
+  addEventListener("hashchange", () => document.querySelectorAll("#xdepo video").forEach(v => v.pause()));
+})();
+
+/* Neve: flocos pequenos e discretos que caem por cima, sem pegar clique e sem atrapalhar a leitura */
+(function () {
+  const cv = document.getElementById("snow"); if (!cv) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { cv.remove(); return; }
+  const ctx = cv.getContext("2d"); let W = 0, H = 0, fl = [], raf = 0;
+  const dpr = Math.min(devicePixelRatio || 1, 1.5);
+  function fit() { W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.round(Math.min(70, Math.max(26, W / 22))); while (fl.length < n) fl.push(nova(true)); fl.length = n; }
+  function nova(y) { return { x: Math.random() * W, y: y ? Math.random() * H : -8, r: 1 + Math.random() * 2.4, v: 0.35 + Math.random() * 0.9, a: 0.25 + Math.random() * 0.45, ph: Math.random() * 6.28, sw: 0.3 + Math.random() * 0.8 }; }
+  function tick() {
+    ctx.clearRect(0, 0, W, H);
+    for (const f of fl) {
+      f.y += f.v; f.ph += 0.01 * f.sw; f.x += Math.sin(f.ph) * f.sw * 0.6;
+      if (f.y > H + 8) Object.assign(f, nova(false), { x: Math.random() * W });
+      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fillStyle = "rgba(255,255,255," + f.a + ")"; ctx.fill();
+    }
+    raf = requestAnimationFrame(tick);
+  }
+  fit(); addEventListener("resize", fit);
+  document.addEventListener("visibilitychange", () => { cancelAnimationFrame(raf); if (!document.hidden) tick(); });
+  tick();
+})();
+
 /* Depoimentos: copie e cole um bloco por cliente (foto é opcional) */
 const DEPOIMENTOS = [
   // { nome: "Nome do cliente", carro: "Polo 2024", texto: "Escreva aqui o depoimento.", foto: "img/clientes/nome.jpg" },
@@ -1496,7 +1583,6 @@ const DEPOIMENTOS = [
 (function () {
   const el = document.getElementById("depo");
   if (!DEPOIMENTOS.length) {
-    for (let i = 0; i < 3; i++) el.insertAdjacentHTML("beforeend", '<article class="slot"><p>Espaço para depoimento de cliente</p></article>');
     return;
   }
   DEPOIMENTOS.forEach(d => {

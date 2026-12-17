@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bevilaquaveiculos.com.br/sitemap.xml
